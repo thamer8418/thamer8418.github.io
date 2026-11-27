@@ -51,8 +51,40 @@
 
   /* ── الرئيسية ─────────────────────────────────────────────────────────── */
   function home(data) {
+    // حلقة النص حول الشعار
+    // يتكرر النص ثم يُضبط حجم الخط ليملأ الدائرة تمامًا (بدون تمديد يفصل الحروف)
+    var ring = $("[data-ring]"), rt = (data.texts.ringText || "ثامر الحربي · تصوير فوتوغرافي").trim();
+    if (ring) {
+      var fit = function () {
+        var C = 2 * Math.PI * 128, el = ring.parentNode, base = 15.5;
+        el.style.fontSize = base + "px";
+        ring.textContent = rt + " · ";
+        var one = el.getComputedTextLength() || 1, n = Math.max(1, Math.round(C / one));
+        ring.textContent = new Array(n + 1).join(rt + " · ");
+        var len = el.getComputedTextLength() || C;
+        el.style.fontSize = (base * C / len * 0.995).toFixed(2) + "px";
+      };
+      fit();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    }
+    // الخيارات الثلاثة (من الأقسام)
+    var list = $("[data-choices]");
+    data.sections.forEach(function (s, i) {
+      var li = document.createElement("li");
+      li.setAttribute("data-in", ""); li.style.setProperty("--in", (0.55 + i * 0.12) + "s");
+      li.innerHTML = '<a class="choice"><span class="choice-num"></span><span class="choice-title"></span><span class="choice-line"></span><span class="choice-go"><span></span> <span aria-hidden="true">←</span></span></a>';
+      var a = li.querySelector("a");
+      a.href = encodeURIComponent(s.id) + "/";
+      a.setAttribute("data-cursor", data.texts.portalGo || "ادخل");
+      text(a.querySelector(".choice-num"), Site.pad(i + 1));
+      var t = a.querySelector(".choice-title"); t.textContent = Site.kashida(s.title); t.setAttribute("aria-label", s.title);
+      text(a.querySelector(".choice-line"), s.description);
+      text(a.querySelector(".choice-go span"), data.texts.portalGo || "ادخل");
+      list.appendChild(li);
+    });
     Site.show();
-    if (window.Portals) Portals.build(data);
+    var home = $("[data-home]");
+    M.onStart(function () { home.classList.add("is-in"); });
   }
 
   /* ── صفحة القسم ───────────────────────────────────────────────────────── */

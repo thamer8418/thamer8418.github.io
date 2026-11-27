@@ -451,17 +451,7 @@
         '<label class="field">صورة الغلاف في الرئيسية<select data-s="cover"><option value="">بدون صورة</option>' +
         photosIn(s.id).map(function (p, k) { return '<option value="' + esc(p.id) + '"' + (p.id === s.cover ? " selected" : "") + ">" + ar(k + 1) + " — " + esc(p.title || "بدون عنوان") + "</option>"; }).join("") +
         "</select></label></div>" +
-        '<label class="field">السطر (يظهر على البوابة في الرئيسية وعلى غلاف القسم)<textarea data-s="description" rows="2">' + esc(s.description) + "</textarea></label>" +
-        '<div class="two">' +
-        '<label class="field">المشهد الضوئي للبوابة في الرئيسية<select data-s="effect">' +
-        [["spotlight", "ضوء استوديو يتبع المؤشر"], ["bokeh", "دوائر ضوء ذهبية"], ["lines", "خطوط معمارية بعمق"], ["none", "بدون (صورة فقط)"]].map(function (o) {
-          return '<option value="' + o[0] + '"' + ((s.effect || "") === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
-        }).join("") + "</select></label>" +
-        '<div class="field photo-pick">صورة خلف البوابة (اختياري)<div class="pick-row">' +
-        (photoById(s.portalImage) ? '<img alt="" src="' + esc(thumbFor(photoById(s.portalImage))) + '">' : "") +
-        '<label class="btn small" style="cursor:pointer;flex:none">رفع صورة<input type="file" accept="image/*" hidden data-portal-upload></label>' +
-        (s.portalImage ? '<button class="icon-btn" type="button" data-portal-clear>إزالة</button>' : '<span class="hint">بدون صورة: يظهر المشهد الضوئي وحده</span>') +
-        "</div></div></div>" +
+        '<label class="field">السطر (يظهر تحت اسم القسم في الرئيسية وعلى غلاف القسم)<textarea data-s="description" rows="2">' + esc(s.description) + "</textarea></label>" +
         '<div class="two">' +
         '<label class="check" style="align-self:end"><input type="checkbox" data-s="locked"' + (s.locked ? " checked" : "") + "> محمي بكلمة مرور</label>" +
         '<label class="field">كلمة مرور جديدة' + (s.passwordHash ? " (اتركها فارغة للإبقاء على الحالية)" : "") +
@@ -487,10 +477,10 @@
     { title: "الرئيسية", items: [
       ["text", "homeTitle", "الاسم"],
       ["text", "portalsEyebrow", "المسمّى بجانب الاسم"],
-      ["text", "portalsPrompt", "العبارة أعلى البوابات"],
-      ["text", "portalGo", "كلمة الدخول على كل بوابة"],
+      ["text", "ringText", "النص الدائري حول الشعار"],
+      ["text", "portalGo", "كلمة الدخول تحت كل خيار"],
       ["photo", "heroPhoto", "صورة المشاركة عند إرسال رابط الموقع (لا تظهر في الصفحة)"]
-    ], hint: "الرئيسية ثلاث بوابات: البورتريه · المناسبات · التجاري. أسماؤها وسطورها ومشهدها الضوئي (أو صورة خلفها) من تبويب «الأقسام»." },
+    ], hint: "الرئيسية: شعارك في المنتصف وتحته الخيارات الثلاثة (البورتريه · المناسبات · التجاري). أسماء الخيارات وسطورها وترتيبها من تبويب «الأقسام»." },
     { title: "صفحات الأقسام", items: [
       ["text", "scrollHint", "عبارة «مرّر للاستكشاف» على غلاف القسم"]
     ] },

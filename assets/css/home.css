@@ -1,0 +1,87 @@
+/* ==========================================================================
+   home.css — الرئيسية: شعار في المنتصف وثلاثة خيارات
+   هادئة ومضيئة: خلفية عاجية دافئة، الشعار داخل حلقة نص تدور ببطء،
+   وتحته الاسم ثم الخيارات الثلاثة كأزرار نصية أنيقة.
+   ========================================================================== */
+
+html.home-calm, html.home-calm body { height: 100%; }
+html.home-calm body { overflow-x: hidden; }
+html.home-calm main { padding-top: 0; }
+html.home-calm .site-footer, html.home-calm .footer-cta { display: none; }
+html.home-calm .site-header .brand { visibility: hidden; }          /* الشعار في المنتصف يكفي */
+html.home-calm .site-header.is-compact { background: transparent; border-color: transparent; backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+.home {
+  position: relative; min-height: 100vh; min-height: 100svh;
+  display: grid; place-items: center;
+  padding: calc(var(--header-h) + 10px) var(--gutter) 90px;
+  isolation: isolate; overflow: hidden;
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+    var(--bg);
+}
+:root[data-theme="dark"] .home {
+  background:
+    radial-gradient(ellipse 70% 55% at 50% 42%, rgba(196, 164, 111, .12), transparent 70%),
+    #1a1815;
+}
+.home-inner { display: grid; justify-items: center; text-align: center; width: 100%; max-width: 1100px; }
+
+/* الشعار داخل حلقة نص */
+.seal { position: relative; width: clamp(220px, min(28vw, 38vh), 340px); aspect-ratio: 1; display: grid; place-items: center; color: var(--ink); }
+.seal-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: sealSpin 60s linear infinite; }
+.seal-ring text { font-family: var(--font); font-size: 15.5px; letter-spacing: 0; fill: var(--ink-2); direction: ltr; }  /* كروم لا يرسم النص العربي على المسار في اتجاه rtl */
+.seal-ring circle { fill: none; stroke: var(--line); }
+.seal .logo-mark { width: 50%; height: auto; }
+@keyframes sealSpin { to { transform: rotate(360deg); } }
+
+.home-name { margin: clamp(18px, 2.6vw, 30px) 0 0; font-family: var(--font-name); font-weight: var(--name-weight); font-size: clamp(34px, 4.4vw, 62px); line-height: 1.25; }
+.home-role { margin: 4px 0 0; font-size: clamp(15px, 1.2vw, 18px); color: var(--ink-2); }
+
+/* الخيارات الثلاثة */
+.choices { list-style: none; margin: clamp(36px, 5vw, 64px) 0 0; padding: 0; display: flex; justify-content: center; align-items: stretch; gap: 0; width: 100%; }
+.choices li { flex: 1 1 0; max-width: 300px; display: flex; }
+.choices li + li { border-inline-start: 1px solid var(--line); }
+.choice {
+  position: relative; flex: 1; display: grid; justify-items: center; gap: 6px;
+  padding: 16px clamp(14px, 2.4vw, 34px) 20px; color: var(--ink);
+  transition: color .4s var(--ease);
+}
+.choice-num { font-size: 13px; color: var(--ink-3); transition: color .4s; }
+.choice-title { font-size: clamp(28px, 3vw, 44px); font-weight: 400; line-height: 1.35; }
+.choice-line { font-size: 14px; color: var(--ink-3); max-width: 24ch; line-height: 1.7; }
+.choice-go { display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 14px; color: var(--accent);
+  opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease), transform .6s var(--ease-out); }
+.choice::after { content: ""; position: absolute; bottom: 0; left: 25%; right: 25%; height: 1px; background: var(--accent); transform: scaleX(0); transition: transform .7s var(--ease-out); }
+.choice:hover, .choice:focus-visible { color: var(--accent); }
+.choice:hover .choice-num, .choice:focus-visible .choice-num { color: var(--accent); }
+.choice:hover::after, .choice:focus-visible::after { transform: scaleX(1); }
+.choice:hover .choice-go, .choice:focus-visible .choice-go { opacity: 1; transform: none; }
+@media (hover: hover) { .choices:hover .choice:not(:hover) { color: var(--ink-3); } }
+
+.home-foot { position: absolute; bottom: 22px; inset-inline: 0; display: flex; justify-content: center; gap: 26px; font-size: 14px; color: var(--ink-3); }
+.home-foot a { transition: color .3s; }
+.home-foot a:hover { color: var(--ink); }
+
+/* دخول هادئ بعد شاشة الافتتاح */
+.home [data-in] { opacity: 0; transform: translateY(16px); transition: opacity 1.2s var(--ease), transform 1.4s var(--ease-expo); transition-delay: var(--in, 0s); }
+.home.is-in [data-in] { opacity: 1; transform: none; }
+.home .seal[data-in] { transform: scale(.92); }
+.home.is-in .seal[data-in] { transform: none; }
+
+@media (max-width: 760px) {
+  .home { padding-bottom: 70px; }
+  .seal { width: min(64vw, 260px); }
+  .seal-ring text { font-size: 17px; }
+  .choices { flex-direction: column; align-items: center; margin-top: 28px; }
+  .choices li { max-width: 320px; width: 100%; }
+  .choices li + li { border-inline-start: 0; border-top: 1px solid var(--line); }
+  .choice { padding: 14px 10px; grid-template-columns: auto 1fr auto; justify-items: start; align-items: baseline; gap: 14px; text-align: right; }
+  .choice-line { display: none; }
+  .choice-go { opacity: 1; transform: none; margin: 0; justify-self: end; }
+  .choice::after { left: 0; right: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .seal-ring { animation: none; }
+  .home [data-in] { opacity: 1 !important; transform: none !important; }
+}

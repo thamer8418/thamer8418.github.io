@@ -7,7 +7,7 @@
 | الصفحة | الملف | من يراها |
 |---|---|---|
 | الرئيسية | `index.html` | الجميع. فتحة عدسة تنفتح على ثلاث بوابات من الضوء: البورتريه · المناسبات · التجاري (بلا صور من الأقسام). |
-| القسم | `thamer-photo.github.io/weddings` | من يملك كلمة مرور هذا القسم فقط. |
+| القسم | `thamer8418.github.io/weddings` | من يملك كلمة مرور هذا القسم فقط. |
 | للحجز والتواصل | `contact.html` | الجميع. |
 | لوحة التحكم | `admin/` | أنت فقط، عن طريق رمز وصول GitHub. |
 
@@ -16,9 +16,9 @@
 - كلمة مرور الزواجات تفتح الزواجات فقط، ولا تفتح المعارض أو غيرها.
 - صفحة القسم لا تحتوي على أي رابط للأقسام الأخرى.
 - أرسل للعميل رابط قسمه وكلمة مروره فقط. الروابط مختصرة:
-  - thamer-photo.github.io/portraits
-  - thamer-photo.github.io/events
-  - thamer-photo.github.io/commercial
+  - thamer8418.github.io/portraits
+  - thamer8418.github.io/events
+  - thamer8418.github.io/commercial
   - الروابط القديمة (weddings و real-estate) تُحوَّل تلقائيًا إلى المناسبات والتجاري.
 - عند إضافة قسم جديد من اللوحة يحصل تلقائيًا على رابط مختصر بنفس اسم الرابط الذي تختاره.
 
@@ -39,20 +39,20 @@ thamer-portfolio/
 ## ١. النشر على GitHub Pages (مرة واحدة)
 
 1. أنشئ حسابًا على github.com إن لم يكن لديك حساب.
-2. الموقع منشور في المستودع `Thamer-photo/thamer-photo.github.io`. تسمية المستودع بهذا الشكل تجعل عنوان الموقع قصيرًا: **https://thamer-photo.github.io**. المستودع **Public** لأن الحساب المجاني لا يدعم Pages إلا مع المستودعات العامة.
+2. الموقع منشور في المستودع `thamer8418/thamer8418.github.io`. تسمية المستودع بهذا الشكل تجعل عنوان الموقع قصيرًا: **https://thamer8418.github.io**. المستودع **Public** لأن الحساب المجاني لا يدعم Pages إلا مع المستودعات العامة.
 3. ارفع **محتويات** هذا المجلد بحيث يكون `index.html` في أعلى المستودع. يمكنك السحب والإفلات في صفحة «Add file ← Upload files».
 4. افتح **Settings ← Pages**، واختر **Deploy from a branch**، ثم الفرع `main` والمجلد `/ (root)`، واضغط Save.
-5. بعد دقيقة أو دقيقتين يظهر أي تحديث على: `https://thamer-photo.github.io`
+5. بعد دقيقة أو دقيقتين يظهر أي تحديث على: `https://thamer8418.github.io`
 6. اختياري: لاستخدام نطاق خاص مثل `thameralharbi.com`، أضفه في Settings ← Pages، واتبع إعدادات DNS التي يعرضها GitHub، ثم فعّل **Enforce HTTPS**.
 
 ## ٢. لوحة التحكم: إضافة الصور وحذفها وتعديل النصوص
 
-افتح `https://thamer-photo.github.io/admin/`، واكتب: اسم المستخدم `Thamer-photo`، والمستودع `thamer-photo.github.io`، والفرع `main`.
+افتح `https://thamer8418.github.io/admin/`، واكتب: اسم المستخدم `thamer8418`، والمستودع `thamer8418.github.io`، والفرع `main`.
 
 **أول مرة فقط: احصل على رمز وصول (Token)**
 1. افتح github.com/settings/personal-access-tokens/new
 2. اكتب اسمًا مثل «لوحة الموقع» واختر مدة الصلاحية.
-3. في **Repository access** اختر **Only select repositories**، ثم المستودع `thamer-photo.github.io` فقط.
+3. في **Repository access** اختر **Only select repositories**، ثم المستودع `thamer8418.github.io` فقط.
 4. في **Permissions ← Repository permissions** اجعل **Contents** على **Read and write**.
 5. اضغط **Generate token**، وانسخ الرمز والصقه في اللوحة مع اسم المستخدم واسم المستودع.
 

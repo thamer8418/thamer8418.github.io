@@ -52,20 +52,14 @@
   /* ── الرئيسية ─────────────────────────────────────────────────────────── */
   function home(data) {
     // حلقة النص حول الشعار
-    // يتكرر النص ثم يُضبط حجم الخط ليملأ الدائرة تمامًا (بدون تمديد يفصل الحروف)
-    var ring = $("[data-ring]"), rt = (data.texts.ringText || "ثامر الحربي · تصوير فوتوغرافي").trim();
-    if (ring) {
-      var fit = function () {
-        var C = 2 * Math.PI * 128, el = ring.parentNode, base = 15.5;
-        el.style.fontSize = base + "px";
-        ring.textContent = rt + " · ";
-        var one = el.getComputedTextLength() || 1, n = Math.max(1, Math.round(C / one));
-        ring.textContent = new Array(n + 1).join(rt + " · ");
-        var len = el.getComputedTextLength() || C;
-        el.style.fontSize = (base * C / len * 0.995).toFixed(2) + "px";
-      };
-      fit();
-      if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    // ميلان الشعار مع حركة المؤشر (الكمبيوتر فقط)
+    var tilt = $(".seal-tilt");
+    if (tilt && matchMedia("(hover: hover) and (pointer: fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      addEventListener("mousemove", function (e) {
+        var x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
+        tilt.style.transform = "rotateY(" + (x * 18).toFixed(2) + "deg) rotateX(" + (-y * 14).toFixed(2) + "deg)";
+      }, { passive: true });
+      document.addEventListener("mouseleave", function () { tilt.style.transform = ""; });
     }
     // الخيارات الثلاثة (من الأقسام)
     var list = $("[data-choices]");
@@ -125,48 +119,71 @@
   }
 
   /* ── التواصل ─────────────────────────────────────────────────────────── */
+  var ICON = {
+    whatsapp: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>',
+    email: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="m3.5 6 8.5 7 8.5-7"/></svg>',
+    instagram: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>'
+  };
   function contact(data) {
-    var C = data.contact, list = $("[data-channels]");
-    // صورة صفحة التواصل (تُختار من لوحة التحكم)
-    var cp = byId(data, data.settings.contactPhoto) || byId(data, "w16") || data.photos[0], img = $("[data-contact-img]");
-    if (cp && img) {
-      var cs = Site.sources(cp);
-      if (cs.srcset) img.srcset = cs.srcset;
-      img.src = cs.src; img.alt = cp.alt || cp.title || "";
-    }
-    var rows = [
-      { key: "email", label: "البريد الإلكتروني", href: function (v) { return "mailto:" + v; }, ltr: true },
-      { key: "whatsapp", label: "واتساب", ltr: true, external: true,
-        href: function (v) { return "https://wa.me/" + String(v).replace(/\D/g, "") + (C.whatsappMessage ? "?text=" + encodeURIComponent(C.whatsappMessage) : ""); },
-        show: function (v) { return C.whatsappDisplay || "+" + String(v).replace(/\D/g, ""); } },
-      { key: "instagram", label: "إنستقرام", ltr: true, external: true, always: true,
-        href: function (v) { return "https://www.instagram.com/" + String(v).replace(/^@/, "") + "/"; },
-        show: function (v) { return "@" + String(v).replace(/^@/, ""); } },
-      { key: "city", label: "المدينة" }
-    ];
-    rows.forEach(function (r) {
-      var v = C[r.key];
-      if (!v && !r.always) return;
-      var li = document.createElement("li");
-      li.className = "channel";
-      if (!v) {
-        li.classList.add("is-placeholder");
-        li.innerHTML = '<div><span class="label"></span><span class="value">لم يُضف بعد — يُضاف من لوحة التحكم</span><span class="badge">غير مضاف</span></div>';
-      } else if (r.href) {
-        li.innerHTML = '<a><span class="label"></span><span class="value"><span></span></span><span class="arrow" aria-hidden="true">↖</span></a>';
-        var a = li.querySelector("a");
-        a.href = r.href(v);
-        if (r.external) { a.target = "_blank"; a.rel = "noopener"; }
-        var span = li.querySelector(".value span");
-        span.textContent = r.show ? r.show(v) : v;
-        if (r.ltr) span.className = "ltr";
-      } else {
-        li.innerHTML = '<div><span class="label"></span><span class="value"></span><span></span></div>';
-        text(li.querySelector(".value"), v);
-      }
-      text(li.querySelector(".label"), r.label);
-      list.appendChild(li);
+    var C = data.contact, T = data.texts;
+    var wa = C.whatsapp ? "https://wa.me/" + String(C.whatsapp).replace(/\D/g, "") + (C.whatsappMessage ? "?text=" + encodeURIComponent(C.whatsappMessage) : "") : "";
+    var waShow = C.whatsappDisplay || (C.whatsapp ? "+" + String(C.whatsapp).replace(/\D/g, "") : "");
+    var ig = C.instagram ? String(C.instagram).replace(/^@/, "") : "";
+
+    // الأزرار الرئيسية
+    var acts = $("[data-actions]");
+    if (wa) acts.insertAdjacentHTML("beforeend", '<a class="cx-btn" target="_blank" rel="noopener">' + ICON.whatsapp + "<span></span></a>");
+    if (C.email) acts.insertAdjacentHTML("beforeend", '<a class="cx-btn ghost">' + ICON.email + "<span></span></a>");
+    var btns = acts.querySelectorAll("a"), bi = 0;
+    if (wa) { btns[bi].href = wa; text(btns[bi].querySelector("span"), T.whatsappCta || "راسلني على واتساب"); bi++; }
+    if (C.email) { btns[bi].href = "mailto:" + C.email; text(btns[bi].querySelector("span"), T.emailCta || "أرسل بريدًا"); }
+
+    // سطر المعلومات
+    var meta = $("[data-meta]");
+    [C.city, T.responseNote].forEach(function (v) { if (v) { var sp = document.createElement("span"); sp.textContent = v; meta.appendChild(sp); } });
+
+    // البطاقات
+    var cards = $("[data-cards]");
+    [
+      { k: "whatsapp", lbl: "واتساب", href: wa, val: waShow, ext: true },
+      { k: "email", lbl: "البريد الإلكتروني", href: C.email ? "mailto:" + C.email : "", val: C.email },
+      { k: "instagram", lbl: "إنستقرام", href: ig ? "https://www.instagram.com/" + ig + "/" : "", val: ig ? "@" + ig : "", ext: true }
+    ].forEach(function (c) {
+      var el = document.createElement(c.href ? "a" : "div");
+      el.className = "cx-card" + (c.href ? "" : " is-empty");
+      if (c.href) { el.href = c.href; if (c.ext) { el.target = "_blank"; el.rel = "noopener"; } }
+      el.innerHTML = '<span class="ic">' + ICON[c.k] + '</span><div><span class="lbl"></span><span class="val"><bdi dir="ltr"></bdi></span></div>' + (c.href ? '<span class="go" aria-hidden="true">↖</span>' : "");
+      text(el.querySelector(".lbl"), c.lbl);
+      el.querySelector(".val bdi").textContent = c.val || "يُضاف قريبًا";
+      cards.appendChild(el);
     });
+
+    // خطوات الحجز
+    var steps = $("[data-steps]");
+    [1, 2, 3, 4].forEach(function (n) {
+      if (!T["step" + n]) return;
+      var li = document.createElement("li");
+      li.setAttribute("data-reveal", ""); li.style.setProperty("--rd", (n - 1) * 120 + "ms");
+      li.innerHTML = '<span class="n"></span><h3></h3><p></p>';
+      text(li.querySelector(".n"), Site.pad(n));
+      text(li.querySelector("h3"), T["step" + n]);
+      text(li.querySelector("p"), T["step" + n + "Text"]);
+      steps.appendChild(li);
+    });
+
+    // مجالات التصوير (روابط للأقسام)
+    var worlds = $("[data-worlds]");
+    data.sections.forEach(function (s, i) {
+      var li = document.createElement("li");
+      li.setAttribute("data-reveal", ""); li.style.setProperty("--rd", i * 110 + "ms");
+      li.innerHTML = '<a><span class="n"></span><span class="t"></span><span class="d"></span><span class="a" aria-hidden="true">←</span></a>';
+      var a = li.querySelector("a"); a.href = encodeURIComponent(s.id) + "/";
+      text(a.querySelector(".n"), Site.pad(i + 1));
+      text(a.querySelector(".t"), Site.kashida(s.title)); a.querySelector(".t").setAttribute("aria-label", s.title);
+      text(a.querySelector(".d"), s.description);
+      worlds.appendChild(li);
+    });
+
     Site.show();
     M.scan();
     M.lift();

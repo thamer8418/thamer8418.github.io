@@ -193,32 +193,6 @@
     onScroll();
   }
 
-  /* ── المؤشر المخصّص ────────────────────────────────────────────────────── */
-  if (fine && !reduce) {
-    var dot = document.createElement("div"); dot.className = "cursor-dot";
-    var ring = document.createElement("div"); ring.className = "cursor-ring";
-    var label = document.createElement("span"); ring.appendChild(label);
-    document.body.appendChild(dot); document.body.appendChild(ring);
-    var mx = -100, my = -100, rx = -100, ry = -100, shown = false;
-    addEventListener("mousemove", function (e) {
-      mx = e.clientX; my = e.clientY;
-      dot.style.transform = "translate3d(" + mx + "px," + my + "px,0)";
-      if (!shown) { shown = true; rx = mx; ry = my; root.classList.add("has-cursor"); }
-      var t = e.target.closest ? e.target : null;
-      var view = t && t.closest(".tile, .section-card, [data-cursor]");
-      var link = t && t.closest("a, button, input, select, textarea, label");
-      root.classList.toggle("cursor-view", !!view);
-      root.classList.toggle("cursor-link", !view && !!link);
-      if (view) label.textContent = view.getAttribute("data-cursor") || (view.classList.contains("section-card") ? "ادخل" : "عرض");
-    }, { passive: true });
-    document.addEventListener("mouseleave", function () { root.classList.remove("has-cursor"); shown = false; });
-    (function follow() {
-      rx += (mx - rx) * 0.16; ry += (my - ry) * 0.16;
-      ring.style.transform = "translate3d(" + rx + "px," + ry + "px,0)";
-      requestAnimationFrame(follow);
-    })();
-  }
-
   /* ── شريط الكلمات المتحرّك: تكرار المحتوى ليدور بلا انقطاع ───────────────── */
   function marquee(el, words) {
     var track = el.querySelector(".marquee-track");

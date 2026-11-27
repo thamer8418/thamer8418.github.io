@@ -27,13 +27,24 @@ html.home-calm .site-header.is-compact { background: transparent; border-color: 
 }
 .home-inner { display: grid; justify-items: center; text-align: center; width: 100%; max-width: 1100px; }
 
-/* الشعار داخل حلقة نص */
-.seal { position: relative; width: clamp(220px, min(28vw, 38vh), 340px); aspect-ratio: 1; display: grid; place-items: center; color: var(--ink); }
-.seal-ring { position: absolute; inset: 0; width: 100%; height: 100%; animation: sealSpin 60s linear infinite; }
-.seal-ring text { font-family: var(--font); font-size: 15.5px; letter-spacing: 0; fill: var(--ink-2); direction: ltr; }  /* كروم لا يرسم النص العربي على المسار في اتجاه rtl */
-.seal-ring circle { fill: none; stroke: var(--line); }
-.seal .logo-mark { width: 50%; height: auto; }
-@keyframes sealSpin { to { transform: rotate(360deg); } }
+/* الشعار: لمعة ذهبية تعبره، وظهور من الأسفل، وميلان ثلاثي الأبعاد مع المؤشر */
+.seal { position: relative; width: clamp(170px, min(22vw, 30vh), 260px); aspect-ratio: 1; display: grid; place-items: center;
+  perspective: 900px; color: var(--ink); }
+.seal-tilt { width: 100%; display: grid; place-items: center; transform-style: preserve-3d; transition: transform .9s var(--ease-out); }
+.seal .logo-mark {
+  width: 88%; height: auto;
+  background: linear-gradient(115deg, var(--ink) 0 40%, var(--accent) 47%, #f6e7c8 50%, var(--accent) 53%, var(--ink) 60% 100%);
+  background-size: 320% 100%; background-position: 100% 0;
+  animation: logoShine 7s var(--ease) 2.4s infinite;
+  clip-path: inset(100% 0 0 0);
+}
+.home.is-in .seal .logo-mark { animation: logoReveal 1.8s var(--ease-expo) .15s forwards, logoShine 7s var(--ease) 2.2s infinite; }
+@keyframes logoReveal { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes logoShine { 0%, 62% { background-position: 100% 0; } 86%, 100% { background-position: 0 0; } }
+.seal-glow { position: absolute; inset: -30%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 22%, transparent), transparent 62%);
+  opacity: 0; animation: glowBreath 6s ease-in-out 1.6s infinite; }
+@keyframes glowBreath { 0%, 100% { opacity: .35; transform: scale(.96); } 50% { opacity: .8; transform: scale(1.04); } }
 
 .home-name { margin: clamp(18px, 2.6vw, 30px) 0 0; font-family: var(--font-name); font-weight: var(--name-weight); font-size: clamp(34px, 4.4vw, 62px); line-height: 1.25; }
 .home-role { margin: 4px 0 0; font-size: clamp(15px, 1.2vw, 18px); color: var(--ink-2); }
@@ -71,8 +82,7 @@ html.home-calm .site-header.is-compact { background: transparent; border-color: 
 
 @media (max-width: 760px) {
   .home { padding-bottom: 70px; }
-  .seal { width: min(64vw, 260px); }
-  .seal-ring text { font-size: 17px; }
+  .seal { width: min(46vw, 190px); }
   .choices { flex-direction: column; align-items: center; margin-top: 28px; }
   .choices li { max-width: 320px; width: 100%; }
   .choices li + li { border-inline-start: 0; border-top: 1px solid var(--line); }
@@ -82,6 +92,7 @@ html.home-calm .site-header.is-compact { background: transparent; border-color: 
   .choice::after { left: 0; right: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .seal-ring { animation: none; }
+  .seal .logo-mark { clip-path: none !important; animation: none !important; }
+  .seal-glow { animation: none; opacity: .5; }
   .home [data-in] { opacity: 1 !important; transform: none !important; }
 }

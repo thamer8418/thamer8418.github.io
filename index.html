@@ -26,9 +26,9 @@
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/thmanyahserifdisplay-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/thmanyahserifdisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/motion.css">
-  <link rel="stylesheet" href="assets/css/home.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=202611272332">
+  <link rel="stylesheet" href="assets/css/motion.css?v=202611272332">
+  <link rel="stylesheet" href="assets/css/home.css?v=202611272332">
   <script>
     /* يضبط الوضع الفاتح/الداكن قبل ظهور الصفحة لتفادي الوميض */
     (function () {
@@ -75,12 +75,8 @@
     <section class="home" data-home aria-labelledby="home-title">
       <div class="home-inner">
         <div class="seal" data-in style="--in:.05s">
-          <svg class="seal-ring" viewBox="0 0 300 300" aria-hidden="true">
-            <defs><path id="ring" d="M150,150 m-128,0 a128,128 0 1,1 256,0 a128,128 0 1,1 -256,0"/></defs>
-            <circle cx="150" cy="150" r="146"/>
-            <text><textPath href="#ring" startOffset="0" data-ring>ثامر الحربي · تصوير فوتوغرافي · ثامر الحربي · تصوير فوتوغرافي ·</textPath></text>
-          </svg>
-          <span class="logo-mark" role="img" aria-label="شعار ثامر الحربي"></span>
+          <span class="seal-glow" aria-hidden="true"></span>
+          <span class="seal-tilt"><span class="logo-mark" role="img" aria-label="شعار ثامر الحربي"></span></span>
         </div>
         <h1 class="home-name" id="home-title" data-in style="--in:.25s" data-text="homeTitle" data-kashida>ثامر الحربي</h1>
         <p class="home-role" data-in style="--in:.35s" data-text="portalsEyebrow">مصوّر فوتوغرافي</p>
@@ -104,8 +100,8 @@
       <a href="contact.html">للحجز</a>
     </nav>
   </footer>
-  <script src="assets/js/motion.js"></script>
-  <script src="assets/js/site.js"></script>
-  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/motion.js?v=202611272332"></script>
+  <script src="assets/js/site.js?v=202611272332"></script>
+  <script src="assets/js/pages.js?v=202611272332"></script>
 </body>
 </html>

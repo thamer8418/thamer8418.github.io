@@ -26,8 +26,9 @@
   <link rel="apple-touch-icon" href="assets/logo/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/thmanyahserifdisplay-Light.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/thmanyahserifdisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=202611272332">
+  <link rel="stylesheet" href="assets/css/motion.css?v=202611272332">
+  <link rel="stylesheet" href="assets/css/contact.css?v=202611272332">
   <script>
     /* يضبط الوضع الفاتح/الداكن قبل ظهور الصفحة لتفادي الوميض */
     (function () {
@@ -69,19 +70,31 @@
   </header>
 
   <main id="main">
-    <section class="contact" aria-labelledby="contact-title">
-      <div class="contact-body">
-        <p class="chapter-num" data-reveal data-text="contactEyebrow">للحجز والتواصل</p>
-        <h1 class="contact-title" id="contact-title" data-split data-kashida data-text="homeTitle">ثامر الحربي</h1>
-        <p class="contact-role" data-reveal style="--rd:300ms" data-text="contactRole">مصوّر فوتوغرافي محترف</p>
-        <p class="contact-intro" data-reveal style="--rd:420ms" data-text="contactIntro"></p>
-        <ul class="channels" data-channels data-reveal style="--rd:540ms"></ul>
-        <a class="back-link" href="index.html"><span aria-hidden="true">→</span> العودة إلى الأعمال</a>
+    <section class="cx" aria-labelledby="contact-title">
+      <div class="cx-head">
+        <div>
+          <p class="chapter-num" data-reveal data-text="contactEyebrow">للحجز والتواصل</p>
+          <h1 class="cx-title" id="contact-title" data-split data-kashida data-text="contactTitle">لنصنع صورًا تبقى</h1>
+        </div>
+        <div>
+          <p class="cx-intro" data-reveal style="--rd:250ms" data-text="contactIntro"></p>
+          <div class="cx-actions" data-reveal style="--rd:400ms" data-actions></div>
+          <div class="cx-meta" data-reveal style="--rd:520ms" data-meta></div>
+        </div>
       </div>
-      <figure class="contact-figure" data-parallax="0.12">
-        <img data-contact-img sizes="(max-width: 760px) 100vw, 48vw" width="1600" height="2000" decoding="async" alt="">
-        <figcaption data-text="contactPhotoCaption">ابتسامة العريس</figcaption>
-      </figure>
+
+      <!-- بطاقات التواصل: تُبنى من «بيانات التواصل» في لوحة التحكم -->
+      <div class="cx-cards" data-reveal data-cards></div>
+
+      <div class="cx-block">
+        <div class="cx-block-head"><h2 data-text="stepsTitle">كيف نعمل معًا</h2><span data-reveal>٤ خطوات</span></div>
+        <ol class="cx-steps" data-steps></ol>
+      </div>
+
+      <div class="cx-block">
+        <div class="cx-block-head"><h2 data-text="worldsTitle">ماذا أصوّر</h2></div>
+        <ul class="cx-worlds" data-worlds></ul>
+      </div>
     </section>
   </main>
 
@@ -93,8 +106,8 @@
       <a href="contact.html">للحجز</a>
     </nav>
   </footer>
-  <script src="assets/js/motion.js"></script>
-  <script src="assets/js/site.js"></script>
-  <script src="assets/js/pages.js"></script>
+  <script src="assets/js/motion.js?v=202611272332"></script>
+  <script src="assets/js/site.js?v=202611272332"></script>
+  <script src="assets/js/pages.js?v=202611272332"></script>
 </body>
 </html>

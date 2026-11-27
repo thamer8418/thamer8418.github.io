@@ -60,27 +60,6 @@ html.via-curtain .curtain { display: grid; }
   pointer-events: none;
 }
 
-/* ── المؤشر (الكمبيوتر فقط) ───────────────────────────────────────────── */
-.cursor-dot, .cursor-ring {
-  position: fixed; left: 0; top: 0; z-index: 400; pointer-events: none; border-radius: 50%;
-  opacity: 0; transition: opacity .3s;
-}
-.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--accent); }
-.cursor-ring {
-  width: 38px; height: 38px; margin: -19px 0 0 -19px;
-  border: 1px solid color-mix(in srgb, var(--ink) 55%, transparent);
-  display: grid; place-items: center;
-  transition: opacity .3s, width .5s var(--ease-expo), height .5s var(--ease-expo), margin .5s var(--ease-expo),
-    background-color .4s, border-color .4s;
-}
-.cursor-ring span { font-size: 13px; color: #121211; opacity: 0; transition: opacity .3s; white-space: nowrap; }
-html.has-cursor .cursor-dot, html.has-cursor .cursor-ring { opacity: 1; }
-html.cursor-link .cursor-ring { width: 64px; height: 64px; margin: -32px 0 0 -32px; border-color: var(--accent); }
-html.cursor-view .cursor-ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: #ebe6dd; border-color: transparent; }
-html.cursor-view .cursor-ring span { opacity: 1; }
-html.cursor-view .cursor-dot { opacity: 0; }
-@media (hover: hover) and (pointer: fine) { html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor .tile { cursor: none; } }
-
 /* ── الواجهة بملء الشاشة ──────────────────────────────────────────────── */
 .hero {
   position: relative; height: 100vh; height: 100svh; min-height: 560px;

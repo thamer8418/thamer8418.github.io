@@ -45,6 +45,7 @@
     if (root.classList.contains("first-visit")) {
       var wait = Math.max(0, 1300 - (performance.now() - started));   // حد أدنى لمدة العرض
       setTimeout(function () { target = 100; }, wait);
+      setTimeout(finishLift, wait + 1800);   // ضمان: تُرفع الشاشة حتى لو توقفت الرسوم (تبويب في الخلفية)
     } else finishLift();
   }
   function finishLift() {

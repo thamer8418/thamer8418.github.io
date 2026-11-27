@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" data-theme="dark" class="has-hero">
+<html lang="ar" dir="rtl" data-theme="dark" class="home-portals">
 <head>
   <meta charset="utf-8">
   <title>ثامر الحربي — مصوّر فوتوغرافي</title>
@@ -10,14 +10,14 @@
   <meta property="og:site_name" content="ثامر الحربي">
   <meta property="og:title" content="ثامر الحربي — مصوّر فوتوغرافي">
   <meta property="og:description" content="أعمال المصوّر ثامر الحربي في الرياض: حفلات الزواج، والمعارض والفعاليات، والبورتريه، والعقارات.">
-  <meta property="og:url" content="https://thamer8418.github.io/">
-  <meta property="og:image" content="https://thamer8418.github.io/assets/share/home.jpg?v=pmwkmo9wzj5ov">
+  <meta property="og:url" content="https://thamer-photo.github.io/">
+  <meta property="og:image" content="https://thamer-photo.github.io/assets/share/home.jpg?v=pmwkmo9wzj5ov">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="ثامر الحربي — مصوّر فوتوغرافي">
   <meta name="twitter:description" content="أعمال المصوّر ثامر الحربي في الرياض: حفلات الزواج، والمعارض والفعاليات، والبورتريه، والعقارات.">
-  <meta name="twitter:image" content="https://thamer8418.github.io/assets/share/home.jpg?v=pmwkmo9wzj5ov">
+  <meta name="twitter:image" content="https://thamer-photo.github.io/assets/share/home.jpg?v=pmwkmo9wzj5ov">
   <!--/share-->
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#121211">
@@ -28,6 +28,7 @@
   <link rel="preload" href="assets/fonts/thmanyahserifdisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/motion.css">
+  <link rel="stylesheet" href="assets/css/portals.css">
   <script>
     /* يضبط الوضع الفاتح/الداكن قبل ظهور الصفحة لتفادي الوميض */
     (function () {
@@ -69,35 +70,19 @@
   </header>
 
   <main id="main">
-    <!-- الواجهة بملء الشاشة — الصورة تُختار من لوحة التحكم (الإعدادات) -->
-    <section class="hero" data-hero aria-labelledby="home-title">
-      <div class="hero-media"><img data-hero-img alt="" fetchpriority="high"></div>
-      <div class="hero-shade"></div>
-      <div class="hero-index"><span data-text="homeEyebrow">مصوّر فوتوغرافي — الرياض</span><span data-hero-caption></span></div>
-      <div class="hero-content">
-        <span class="logo-mark hero-logo" role="img" aria-label="شعار ثامر الحربي"></span>
-        <h1 class="hero-title is-name" id="home-title" data-text="homeTitle" data-kashida>ثامر الحربي</h1>
-        <div class="hero-row">
-          <p class="hero-lede" data-text="homeIntro" data-reveal style="--rd:500ms"></p>
-        </div>
+    <!-- «ثلاثة عوالم، وعدسة واحدة»: فتحة عدسة تنفتح على ثلاث بوابات.
+         البوابات تُبنى من الأقسام في لوحة التحكم (الاسم، السطر، المشهد الضوئي، صورة اختيارية). -->
+    <section class="world" data-world aria-labelledby="home-title">
+      <div class="world-intro">
+        <h1 id="home-title"><span data-text="homeTitle">ثامر الحربي</span> — <span data-text="portalsEyebrow">مصوّر فوتوغرافي</span></h1>
+        <p data-text="portalsPrompt">ثلاثة عوالم، وعدسة واحدة — اختر من أين تبدأ</p>
       </div>
-      <div class="hero-scroll" aria-hidden="true"><span data-text="scrollHint">مرّر للاستكشاف</span><i></i></div>
+      <nav class="portals" data-portals aria-label="عوالم التصوير"></nav>
+      <div class="aperture" aria-hidden="true"></div>
+      <div class="world-bar"><a href="contact.html">للحجز والتواصل</a><span>© <span data-year>٢٠٢٦</span> ثامر الحربي</span></div>
+      <div class="world-veil" aria-hidden="true"></div>
     </section>
-
-    <header class="chapter">
-      <div class="chapter-top"><span class="chapter-num" data-reveal>٠١</span><span class="chapter-meta" data-selected-count data-reveal></span></div>
-      <h2 class="chapter-title" data-text="selectedTitle" data-kashida>مختارات</h2>
-    </header>
-    <section class="gallery" data-gallery aria-label="مختارات من الأعمال"></section>
-
-    <div data-sections-block>
-      <header class="chapter">
-        <div class="chapter-top"><span class="chapter-num" data-reveal>٠٢</span><span class="chapter-meta" data-text="sectionsIntro" data-reveal></span></div>
-        <h2 class="chapter-title" data-text="sectionsTitle" data-kashida>الأقسام</h2>
-      </header>
-      <div class="sections-grid" data-sections></div>
-    </div>
-    <noscript><p class="empty-note">فعّل JavaScript لعرض المعرض.</p></noscript>
+    <noscript><p class="empty-note">فعّل JavaScript لعرض الموقع.</p></noscript>
   </main>
 
   <section class="footer-cta">
@@ -115,8 +100,7 @@
   </footer>
   <script src="assets/js/motion.js"></script>
   <script src="assets/js/site.js"></script>
-  <script src="assets/js/lightbox.js"></script>
-  <script src="assets/js/gallery.js"></script>
+  <script src="assets/js/portals.js"></script>
   <script src="assets/js/pages.js"></script>
 </body>
 </html>

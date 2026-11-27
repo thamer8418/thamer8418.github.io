@@ -386,7 +386,7 @@
 
   function sectionOptions(selected, withAll) {
     var o = withAll ? '<option value="all"' + (selected === "all" ? " selected" : "") + '>كل الصور</option>' +
-      '<option value="home"' + (selected === "home" ? " selected" : "") + '>مختارات الرئيسية</option>' : "";
+      "" : "";
     return o + data.sections.map(function (s) {
       return '<option value="' + esc(s.id) + '"' + (s.id === selected ? " selected" : "") + ">" + esc(s.title) + "</option>";
     }).join("") + '<option value="' + SITE_ONLY + '"' + (selected === SITE_ONLY ? " selected" : "") + ">صور الموقع فقط (الواجهة والتواصل — لا تظهر في المعرض)</option>";
@@ -422,7 +422,6 @@
         '<label class="field">العنوان<input data-f="title" value="' + esc(p.title) + '" placeholder="' + esc(p._name ? "مثال: لحظة الوصول" : "") + '"></label>' +
         '<label class="field">القسم<select data-f="section">' + sectionOptions(p.section) + "</select></label>" +
         '<div class="row">' +
-        '<label class="check"><input type="checkbox" data-f="home"' + (p.home ? " checked" : "") + "> في مختارات الرئيسية</label>" +
         '<label class="check"><input type="checkbox" data-f="feature"' + (p.feature ? " checked" : "") + "> عرض كبير</label>" +
         "</div>" +
         '<div class="actions"><div class="move">' +
@@ -452,7 +451,17 @@
         '<label class="field">صورة الغلاف في الرئيسية<select data-s="cover"><option value="">بدون صورة</option>' +
         photosIn(s.id).map(function (p, k) { return '<option value="' + esc(p.id) + '"' + (p.id === s.cover ? " selected" : "") + ">" + ar(k + 1) + " — " + esc(p.title || "بدون عنوان") + "</option>"; }).join("") +
         "</select></label></div>" +
-        '<label class="field">الوصف<textarea data-s="description" rows="2">' + esc(s.description) + "</textarea></label>" +
+        '<label class="field">السطر (يظهر على البوابة في الرئيسية وعلى غلاف القسم)<textarea data-s="description" rows="2">' + esc(s.description) + "</textarea></label>" +
+        '<div class="two">' +
+        '<label class="field">المشهد الضوئي للبوابة في الرئيسية<select data-s="effect">' +
+        [["spotlight", "ضوء استوديو يتبع المؤشر"], ["bokeh", "دوائر ضوء ذهبية"], ["lines", "خطوط معمارية بعمق"], ["none", "بدون (صورة فقط)"]].map(function (o) {
+          return '<option value="' + o[0] + '"' + ((s.effect || "") === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
+        }).join("") + "</select></label>" +
+        '<div class="field photo-pick">صورة خلف البوابة (اختياري)<div class="pick-row">' +
+        (photoById(s.portalImage) ? '<img alt="" src="' + esc(thumbFor(photoById(s.portalImage))) + '">' : "") +
+        '<label class="btn small" style="cursor:pointer;flex:none">رفع صورة<input type="file" accept="image/*" hidden data-portal-upload></label>' +
+        (s.portalImage ? '<button class="icon-btn" type="button" data-portal-clear>إزالة</button>' : '<span class="hint">بدون صورة: يظهر المشهد الضوئي وحده</span>') +
+        "</div></div></div>" +
         '<div class="two">' +
         '<label class="check" style="align-self:end"><input type="checkbox" data-s="locked"' + (s.locked ? " checked" : "") + "> محمي بكلمة مرور</label>" +
         '<label class="field">كلمة مرور جديدة' + (s.passwordHash ? " (اتركها فارغة للإبقاء على الحالية)" : "") +
@@ -476,14 +485,14 @@
   // كل ما يظهر في الموقع من نصوص وصور، مجمّعًا حسب الصفحة
   var CONTENT = [
     { title: "الرئيسية", items: [
-      ["photo", "heroPhoto", "صورة الواجهة بملء الشاشة (يُفضّل صورة أفقية)"],
-      ["text", "homeEyebrow", "سطر صغير أعلى الواجهة"],
-      ["text", "homeTitle", "الاسم الكبير"],
-      ["area", "homeIntro", "النبذة تحت الاسم"],
-      ["text", "scrollHint", "عبارة «مرّر للاستكشاف»"],
-      ["text", "selectedTitle", "عنوان المختارات"],
-      ["text", "sectionsTitle", "عنوان الأقسام"],
-      ["text", "sectionsIntro", "سطر بجانب عنوان الأقسام"]
+      ["text", "homeTitle", "الاسم"],
+      ["text", "portalsEyebrow", "المسمّى بجانب الاسم"],
+      ["text", "portalsPrompt", "العبارة أعلى البوابات"],
+      ["text", "portalGo", "كلمة الدخول على كل بوابة"],
+      ["photo", "heroPhoto", "صورة المشاركة عند إرسال رابط الموقع (لا تظهر في الصفحة)"]
+    ], hint: "الرئيسية ثلاث بوابات: البورتريه · المناسبات · التجاري. أسماؤها وسطورها ومشهدها الضوئي (أو صورة خلفها) من تبويب «الأقسام»." },
+    { title: "صفحات الأقسام", items: [
+      ["text", "scrollHint", "عبارة «مرّر للاستكشاف» على غلاف القسم"]
     ] },
     { title: "صفحة للحجز والتواصل", items: [
       ["photo", "contactPhoto", "صورة صفحة التواصل"],
@@ -629,6 +638,8 @@
         data.sections.splice(idx, 1); changed(); render(); return;
       }
     }
+    var pc = t.closest("[data-portal-clear]");
+    if (pc) { var sx = sectionById(pc.closest("[data-sid]").getAttribute("data-sid")); sx.portalImage = ""; changed(); render(); return; }
     var cp = t.closest("[data-copy]");
     if (cp) {
       (navigator.clipboard ? navigator.clipboard.writeText(cp.getAttribute("data-copy")) : Promise.reject())
@@ -687,6 +698,17 @@
     if (sc) {
       var s = sectionById(sc.getAttribute("data-sid")), k = t.getAttribute("data-s");
       if (k === "cover") { s.cover = t.value; changed(); return; }
+      if (k === "effect") { s.effect = t.value; changed(); return; }
+      if (t.matches("[data-portal-upload]")) {
+        var f0 = t.files[0]; t.value = ""; if (!f0) return;
+        if (cfg.local) { toast("رفع الصور يحتاج الاتصال بـ GitHub.", true); return; }
+        toast("جارٍ تجهيز الصورة…");
+        processFile(f0, SITE_ONLY).then(function (np) {
+          np.title = "بوابة " + s.title; data.photos.push(np); s.portalImage = np.id;
+          changed(); render(); toast("جاهزة ✓ — اضغط «حفظ ونشر».");
+        }, function () { toast("تعذّر قراءة الصورة. جرّب JPEG.", true); });
+        return;
+      }
       if (k === "locked") {
         s.locked = t.checked;
         if (t.checked && !s.passwordHash) toast("اكتب كلمة مرور لهذا القسم.", true);
@@ -838,7 +860,7 @@
     if (sectionById(id)) { toast("يوجد قسم بنفس اسم الرابط.", true); return; }
     if (RESERVED.indexOf(id) > -1) { toast("هذا الاسم محجوز، اختر اسمًا آخر للرابط.", true); return; }
     (pw ? sha256(pw) : Promise.resolve("")).then(function (h) {
-      data.sections.push({ id: id, title: title, description: "", cover: "", locked: !!h, passwordHash: h });
+      data.sections.push({ id: id, title: title, description: "", cover: "", locked: !!h, passwordHash: h, effect: ["spotlight", "bokeh", "lines"][data.sections.length % 3], portalImage: "" });
       changed(); render();
       toast(pw ? "أُضيف القسم. كلمة مروره: " + pw + " — احفظها عندك." : "أُضيف القسم (بدون كلمة مرور).");
     });

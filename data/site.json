@@ -27,7 +27,10 @@
   "footerCtaLead": "لديك مناسبة قادمة؟",
   "footerCtaTitle": "لنحكِ قصّتك",
   "contactPhotoCaption": "",
-  "gateText": "هذا القسم خاص بأصحابه. أدخل كلمة المرور التي وصلتك للدخول."
+  "gateText": "هذا القسم خاص بأصحابه. أدخل كلمة المرور التي وصلتك للدخول.",
+  "portalsPrompt": "ثلاثة عوالم، وعدسة واحدة — اختر من أين تبدأ",
+  "portalsEyebrow": "مصوّر فوتوغرافي",
+  "portalGo": "ادخل"
  },
  "contact": {
   "email": "thamerphoto@outlook.sa",
@@ -39,42 +42,40 @@
  },
  "sections": [
   {
-   "id": "weddings",
-   "title": "الزواجات",
-   "description": "حفلات الزواج الرجالية — من لحظة الوصول حتى آخر الليل.",
-   "cover": "w16",
+   "id": "portraits",
+   "title": "البورتريه",
+   "description": "وجوهٌ وملامح وحكايات — بورتريه شخصي وتحريري.",
+   "cover": "p03",
    "locked": false,
-   "passwordHash": "573490eccdc6a8a19879983c265a7ef41331157f13914a2dcd7ccb2eb8eb2528"
+   "passwordHash": "8fcc5d856e2c0b2e77ee6e749cd932757169304c7856e094ca373d4e01456691",
+   "effect": "spotlight",
+   "portalImage": ""
   },
   {
    "id": "events",
-   "title": "المعارض والفعاليات",
-   "description": "المؤتمرات والمعارض وحفلات التوقيع والفعاليات الرسمية.",
-   "cover": "e01",
+   "title": "المناسبات",
+   "description": "حفلات الزواج، والمؤتمرات والمعارض، والفعاليات الرسمية.",
+   "cover": "w16",
    "locked": false,
-   "passwordHash": "862417b9e7c3720bcb3263cd873b09892d787823b6f9a0f453e42824c5a4d4b6"
+   "passwordHash": "573490eccdc6a8a19879983c265a7ef41331157f13914a2dcd7ccb2eb8eb2528",
+   "effect": "bokeh",
+   "portalImage": ""
   },
   {
-   "id": "portraits",
-   "title": "البورتريه",
-   "description": "بورتريه شخصي وتحريري وتصوير الحملات.",
-   "cover": "p03",
-   "locked": false,
-   "passwordHash": "8fcc5d856e2c0b2e77ee6e749cd932757169304c7856e094ca373d4e01456691"
-  },
-  {
-   "id": "real-estate",
-   "title": "العقارات",
-   "description": "الواجهات والمساحات الداخلية وتفاصيل التشطيب.",
+   "id": "commercial",
+   "title": "التجاري",
+   "description": "العقارات والمساحات، وحملات العلامات التجارية.",
    "cover": "r01",
    "locked": false,
-   "passwordHash": "e59b5bbdf74688ae7ac4ad15cc621c75a8be1392962eeefdeefc24d15891387a"
+   "passwordHash": "e59b5bbdf74688ae7ac4ad15cc621c75a8be1392962eeefdeefc24d15891387a",
+   "effect": "lines",
+   "portalImage": ""
   }
  ],
  "photos": [
   {
    "id": "w01",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w01",
    "w": 3840,
    "h": 2988,
@@ -86,7 +87,7 @@
   },
   {
    "id": "w02",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w02",
    "w": 6048,
    "h": 4032,
@@ -110,7 +111,7 @@
   },
   {
    "id": "w07",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w07",
    "w": 6048,
    "h": 4024,
@@ -134,7 +135,7 @@
   },
   {
    "id": "w14",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w14",
    "w": 4024,
    "h": 6048,
@@ -146,7 +147,7 @@
   },
   {
    "id": "p02",
-   "section": "portraits",
+   "section": "commercial",
    "file": "portrait/p02",
    "w": 4024,
    "h": 6048,
@@ -158,7 +159,7 @@
   },
   {
    "id": "r01",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r01",
    "w": 6048,
    "h": 4032,
@@ -170,7 +171,7 @@
   },
   {
    "id": "w05",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w05",
    "w": 6048,
    "h": 4032,
@@ -182,7 +183,7 @@
   },
   {
    "id": "w16",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w16",
    "w": 6048,
    "h": 4024,
@@ -218,7 +219,7 @@
   },
   {
    "id": "w11",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w11",
    "w": 4832,
    "h": 4032,
@@ -230,7 +231,7 @@
   },
   {
    "id": "r05",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r05",
    "w": 6048,
    "h": 4032,
@@ -242,7 +243,7 @@
   },
   {
    "id": "w04",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w04",
    "w": 6048,
    "h": 4032,
@@ -278,7 +279,7 @@
   },
   {
    "id": "w06",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w06",
    "w": 4032,
    "h": 6048,
@@ -290,7 +291,7 @@
   },
   {
    "id": "w17",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w17",
    "w": 1920,
    "h": 1277,
@@ -307,7 +308,7 @@
   },
   {
    "id": "r10",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r10",
    "w": 6048,
    "h": 4032,
@@ -343,7 +344,7 @@
   },
   {
    "id": "w12",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w12",
    "w": 6048,
    "h": 4024,
@@ -355,7 +356,7 @@
   },
   {
    "id": "r03",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r03",
    "w": 6048,
    "h": 4032,
@@ -379,7 +380,7 @@
   },
   {
    "id": "p04",
-   "section": "portraits",
+   "section": "commercial",
    "file": "portrait/p04",
    "w": 4024,
    "h": 6048,
@@ -391,7 +392,7 @@
   },
   {
    "id": "w03",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w03",
    "w": 6048,
    "h": 4032,
@@ -403,7 +404,7 @@
   },
   {
    "id": "w08",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w08",
    "w": 6048,
    "h": 4032,
@@ -439,7 +440,7 @@
   },
   {
    "id": "r04",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r04",
    "w": 6048,
    "h": 4032,
@@ -451,7 +452,7 @@
   },
   {
    "id": "w15",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w15",
    "w": 6048,
    "h": 4032,
@@ -475,7 +476,7 @@
   },
   {
    "id": "w09",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w09",
    "w": 1920,
    "h": 2886,
@@ -492,7 +493,7 @@
   },
   {
    "id": "p12",
-   "section": "portraits",
+   "section": "commercial",
    "file": "portrait/p12",
    "w": 4024,
    "h": 6048,
@@ -504,7 +505,7 @@
   },
   {
    "id": "r02",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r02",
    "w": 6048,
    "h": 4032,
@@ -516,7 +517,7 @@
   },
   {
    "id": "w10",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w10",
    "w": 6048,
    "h": 4024,
@@ -552,7 +553,7 @@
   },
   {
    "id": "r06",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r06",
    "w": 6048,
    "h": 4032,
@@ -564,7 +565,7 @@
   },
   {
    "id": "w13",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w13",
    "w": 6048,
    "h": 4032,
@@ -588,7 +589,7 @@
   },
   {
    "id": "p06",
-   "section": "portraits",
+   "section": "commercial",
    "file": "portrait/p06",
    "w": 4024,
    "h": 6048,
@@ -600,7 +601,7 @@
   },
   {
    "id": "w18",
-   "section": "weddings",
+   "section": "events",
    "file": "wedding/w18",
    "w": 6048,
    "h": 4024,
@@ -612,7 +613,7 @@
   },
   {
    "id": "r09",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r09",
    "w": 6048,
    "h": 4032,
@@ -636,7 +637,7 @@
   },
   {
    "id": "p08",
-   "section": "portraits",
+   "section": "commercial",
    "file": "portrait/p08",
    "w": 4024,
    "h": 6048,
@@ -648,7 +649,7 @@
   },
   {
    "id": "r07",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r07",
    "w": 6048,
    "h": 4032,
@@ -672,7 +673,7 @@
   },
   {
    "id": "p10",
-   "section": "portraits",
+   "section": "commercial",
    "file": "portrait/p10",
    "w": 4024,
    "h": 6048,
@@ -684,7 +685,7 @@
   },
   {
    "id": "r11",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r11",
    "w": 6048,
    "h": 4032,
@@ -708,7 +709,7 @@
   },
   {
    "id": "r08",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r08",
    "w": 6048,
    "h": 4032,
@@ -732,7 +733,7 @@
   },
   {
    "id": "r12",
-   "section": "real-estate",
+   "section": "commercial",
    "file": "realestate/r12",
    "w": 6048,
    "h": 4032,
@@ -969,8 +970,9 @@
   "home": "pmwkmo9wzj5ov",
   "contact": "pmwkmm1c4z69d",
   "weddings": "w16",
-  "events": "e01",
+  "events": "w16",
   "portraits": "p03",
-  "real-estate": "r01"
+  "real-estate": "r01",
+  "commercial": "r01"
  }
 }

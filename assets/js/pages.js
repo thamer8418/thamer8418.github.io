@@ -35,8 +35,7 @@
   Site.loaded.then(function (data) {
     var hp = null;
     if (body.classList.contains("page-home")) {
-      hp = byId(data, data.settings.heroPhoto) || data.photos.filter(function (p) { return p.home && p.w > p.h; })[0] || data.photos[0];
-      text($("[data-hero-caption]"), hp && hp.title);
+      hp = null;   // الرئيسية بلا صور: مشاهد ضوئية فقط
     } else if (body.classList.contains("page-section")) {
       var s = currentSection(data);
       hp = s && (byId(data, s.cover) || data.photos.filter(function (p) { return p.section === s.id; })[0]);
@@ -52,45 +51,8 @@
 
   /* ── الرئيسية ─────────────────────────────────────────────────────────── */
   function home(data) {
-    var picks = data.photos.filter(function (p) { return p.home; });
-    text($("[data-selected-count]"), Site.photoWord(picks.length));
-    M.split($("#home-title"), 250);
-    $(".chapter-title") && document.querySelectorAll(".chapter-title").forEach(function (h) { h.setAttribute("data-split", ""); });
     Site.show();
-    Gallery.mount($("[data-gallery]"), picks);
-
-    var grid = $("[data-sections]");
-    if (!data.sections.length) { $("[data-sections-block]").hidden = true; }
-    data.sections.forEach(function (s, i) {
-      var n = data.photos.filter(function (p) { return p.section === s.id; }).length;
-      var cover = byId(data, s.cover);
-      var a = document.createElement("a");
-      a.className = "section-card";
-      a.href = encodeURIComponent(s.id) + "/";
-      a.innerHTML =
-        '<span class="num"></span><div class="cover"></div>' +
-        '<div class="meta"><h3></h3><span class="sub"></span></div>' +
-        '<p></p><span class="go">ادخل القسم <span aria-hidden="true">←</span></span>';
-      text(a.querySelector(".num"), Site.pad(i + 1));
-      var c = a.querySelector(".cover");
-      if (cover) {
-        var src = Site.sources(cover), img = document.createElement("img");
-        img.alt = ""; img.loading = "lazy"; img.decoding = "async";
-        if (src.srcset) { img.srcset = src.srcset; img.sizes = "(max-width: 760px) 100vw, 50vw"; }
-        img.src = src.src;
-        img.onload = function () { img.classList.add("is-loaded"); };
-        c.appendChild(img);
-      } else c.innerHTML = '<div class="no-cover"><span class="logo-mark"></span></div>';
-      text(a.querySelector("h3"), Site.kashida(s.title));
-      a.querySelector("h3").setAttribute("aria-label", s.title);
-      a.querySelector(".sub").innerHTML = (s.locked ? LOCK_SVG + " محمي · " : "") + Site.photoWord(n);
-      text(a.querySelector("p"), s.description);
-      a.style.transitionDelay = (i % 2) * 120 + "ms";
-      a.querySelector(".cover").style.transitionDelay = (i % 2) * 120 + "ms";
-      grid.appendChild(a);
-      M.observe(a);
-    });
-    M.scan();
+    if (window.Portals) Portals.build(data);
   }
 
   /* ── صفحة القسم ───────────────────────────────────────────────────────── */

@@ -118,7 +118,7 @@
    "file": "portrait/p03",
    "w": 4412,
    "h": 3412,
-   "title": "ضحكة الكبار",
+   "title": "",
    "alt": "رجل مسن يضحك بالشماغ والبشت",
    "home": true,
    "feature": false,
@@ -142,7 +142,7 @@
    "file": "events/e01",
    "w": 6048,
    "h": 4024,
-   "title": "المنصة الرئيسية قبل الافتتاح",
+   "title": "",
    "alt": "منصة مؤتمر ليب بإضاءة وردية وزرقاء قبل دخول الحضور",
    "home": true,
    "feature": true,
@@ -166,7 +166,7 @@
    "file": "portrait/p02",
    "w": 4024,
    "h": 6048,
-   "title": "حملة — المعطف الأبيض",
+   "title": "",
    "alt": "عارض بمعطف أبيض أمام خلفية ضوئية زرقاء",
    "home": true,
    "feature": false,
@@ -178,7 +178,7 @@
    "file": "realestate/r01",
    "w": 6048,
    "h": 4032,
-   "title": "مبنى سكني — الواجهة",
+   "title": "",
    "alt": "واجهة مبنى سكني حديث بالحجر والخطوط السوداء",
    "home": true,
    "feature": false,
@@ -394,18 +394,6 @@
    "color": "#979db3"
   },
   {
-   "id": "p04",
-   "section": "commercial",
-   "file": "portrait/p04",
-   "w": 4024,
-   "h": 6048,
-   "title": "ضوء الاستوديو",
-   "alt": "عارضة بزي كحلي على خلفية بيضاء",
-   "home": false,
-   "feature": false,
-   "color": "#a0a0b1"
-  },
-  {
    "id": "w03",
    "section": "events",
    "file": "wedding/w03",
@@ -428,18 +416,6 @@
    "home": false,
    "feature": false,
    "color": "#6a5450"
-  },
-  {
-   "id": "e14",
-   "section": "events",
-   "file": "events/e14",
-   "w": 6048,
-   "h": 4024,
-   "title": "في النقاش",
-   "alt": "زوار يستمعون باهتمام في أحد الأجنحة",
-   "home": false,
-   "feature": false,
-   "color": "#a1a09e"
   },
   {
    "id": "p07",
@@ -505,18 +481,6 @@
    "home": false,
    "feature": false,
    "color": "#513f43"
-  },
-  {
-   "id": "p12",
-   "section": "commercial",
-   "file": "portrait/p12",
-   "w": 4024,
-   "h": 6048,
-   "title": "حملة — الزي الطبي",
-   "alt": "عارضة بالزي الطبي أمام خلفية ضوئية زرقاء",
-   "home": false,
-   "feature": false,
-   "color": "#335763"
   },
   {
    "id": "r02",
@@ -603,18 +567,6 @@
    "color": "#8a8682"
   },
   {
-   "id": "p06",
-   "section": "commercial",
-   "file": "portrait/p06",
-   "w": 4024,
-   "h": 6048,
-   "title": "في مواجهة الضوء",
-   "alt": "عارضة بزي داكن أمام خلفية ضوئية متشعبة",
-   "home": false,
-   "feature": false,
-   "color": "#325b64"
-  },
-  {
    "id": "w18",
    "section": "events",
    "file": "wedding/w18",
@@ -637,18 +589,6 @@
    "home": false,
    "feature": false,
    "color": "#85807b"
-  },
-  {
-   "id": "e08",
-   "section": "events",
-   "file": "events/e08",
-   "w": 6048,
-   "h": 4024,
-   "title": "حوارات في أروقة المعرض",
-   "alt": "زوار يتحاورون في أحد أجنحة المعرض",
-   "home": false,
-   "feature": false,
-   "color": "#7f7b7f"
   },
   {
    "id": "p08",
@@ -685,18 +625,6 @@
    "home": false,
    "feature": false,
    "color": "#7f708b"
-  },
-  {
-   "id": "p10",
-   "section": "commercial",
-   "file": "portrait/p10",
-   "w": 4024,
-   "h": 6048,
-   "title": "بورتريه على المسرح",
-   "alt": "عارضة تقف أمام خلفية ضوئية",
-   "home": false,
-   "feature": false,
-   "color": "#445358"
   },
   {
    "id": "r11",

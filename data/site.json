@@ -4,7 +4,7 @@
   "passwordHash": "057ba03d6c44104863dc7361fe4578965d1887360f90a0895882e58a6248fc86",
   "rememberUnlock": "session",
   "defaultTheme": "system",
-  "heroPhoto": "pmwkmo9wzj5ov",
+  "heroPhoto": "pmx2bypw924w3",
   "contactPhoto": "pmwkmm1c4z69d",
   "nameFont": "serif-display",
   "kashida": true,
@@ -907,10 +907,27 @@
    "home": false,
    "feature": false,
    "color": "#141319"
+  },
+  {
+   "id": "pmx2bypw924w3",
+   "section": "_site",
+   "file": "site/pmx2bypw924w3",
+   "w": 1254,
+   "h": 1254,
+   "widths": [
+    800,
+    1254
+   ],
+   "fmt": "jpg",
+   "title": "صورة الواجهة",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#aaaaaa"
   }
  ],
  "share": {
-  "home": "pmwkmo9wzj5ov",
+  "home": "pmx2bypw924w3",
   "contact": "pmwkmm1c4z69d",
   "events": "w16",
   "portraits": "p03",

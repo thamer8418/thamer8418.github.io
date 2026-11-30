@@ -864,7 +864,7 @@
   }
 
   /* ── الدخول والخروج ────────────────────────────────────────────────────── */
-  function start(c) {
+  function start(c, onOk, onFail) {
     cfg = c;
     var err = $("[data-connect-error]");
     err.textContent = "";
@@ -879,43 +879,101 @@
       $("[data-view-app]").hidden = false;
       $("[data-repo-label]").textContent = cfg.local ? "وضع التجربة — لا يُحفظ شيء على الموقع" : cfg.owner + "/" + cfg.repo + " · " + cfg.branch;
       render();
+      if (onOk) onOk();
     }).catch(function (e) {
-      err.textContent = e.message || "تعذّر الاتصال.";
+      var msg = e.message || "تعذّر الاتصال.";
+      try { sessionStorage.removeItem(CFG_KEY); } catch (x) {}
+      $("[data-view-connect]").hidden = false; $("[data-view-app]").hidden = true;
+      if (onFail) onFail(msg); else err.textContent = msg;
       cfg = null;
     }).then(function () { btn.disabled = false; btn.textContent = "اتصال"; });
   }
 
+  /* ── قفل الرقم السري ──────────────────────────────────────────────────
+     الرمز يُشفّر بـ AES-GCM بمفتاح مشتق من الرقم السري (PBKDF2) ويُحفظ في
+     متصفح هذا الجهاز فقط. بعد فتح القفل تبقى الجلسة مفتوحة حتى إغلاق التبويب. */
+  var LOCK_KEY = "ta-admin-lock";
+  function b64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))); }
+  function unb64(s) { return Uint8Array.from(atob(s), function (ch) { return ch.charCodeAt(0); }); }
+  function pinKey(pin, salt) {
+    var enc = new TextEncoder();
+    return crypto.subtle.importKey("raw", enc.encode(pin), "PBKDF2", false, ["deriveKey"]).then(function (base) {
+      return crypto.subtle.deriveKey({ name: "PBKDF2", salt: salt, iterations: 310000, hash: "SHA-256" }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+    });
+  }
+  function lockSave(c, pin) {
+    var salt = crypto.getRandomValues(new Uint8Array(16)), iv = crypto.getRandomValues(new Uint8Array(12));
+    return pinKey(pin, salt).then(function (k) {
+      return crypto.subtle.encrypt({ name: "AES-GCM", iv: iv }, k, new TextEncoder().encode(c.token));
+    }).then(function (ct) {
+      localStorage.setItem(LOCK_KEY, JSON.stringify({ owner: c.owner, repo: c.repo, branch: c.branch, salt: b64(salt), iv: b64(iv), ct: b64(ct) }));
+    });
+  }
+  function lockGet() { try { return JSON.parse(localStorage.getItem(LOCK_KEY) || "null"); } catch (e) { return null; } }
+  function lockOpen(pin) {
+    var L = lockGet();
+    if (!L) return Promise.reject(new Error("لا يوجد قفل محفوظ."));
+    return pinKey(pin, unb64(L.salt)).then(function (k) {
+      return crypto.subtle.decrypt({ name: "AES-GCM", iv: unb64(L.iv) }, k, unb64(L.ct));
+    }).then(function (pt) {
+      return { owner: L.owner, repo: L.repo, branch: L.branch, token: new TextDecoder().decode(pt) };
+    }, function () { throw new Error("الرقم السري غير صحيح."); });
+  }
+  function showSetup() { $("[data-unlock]").hidden = true; $("[data-setup]").hidden = false; }
+  function showUnlock() { $("[data-setup]").hidden = true; $("[data-unlock]").hidden = false; setTimeout(function () { $("[data-unlock-form]").pin.focus(); }, 50); }
+
   function logout() {
     if (isDirty() && !confirm("توجد تعديلات غير منشورة. الخروج بدون حفظ؟")) return;
-    try { localStorage.removeItem(CFG_KEY); sessionStorage.removeItem(CFG_KEY); } catch (e) {}
+    // الخروج يقفل اللوحة فقط؛ الدخول القادم بالرقم السري
+    try { sessionStorage.removeItem(CFG_KEY); localStorage.removeItem(CFG_KEY); } catch (e) {}
     data = null; location.reload();
   }
 
   $("[data-connect-form]").addEventListener("submit", function (e) {
     e.preventDefault();
-    var f = e.target;
+    var f = e.target, err = $("[data-connect-error]");
     var c = { owner: f.owner.value.trim(), repo: f.repo.value.trim(), branch: f.branch.value.trim() || "main", token: f.token.value.trim() };
-    try {
-      var s = f.remember.checked ? localStorage : sessionStorage;
-      s.setItem(CFG_KEY, JSON.stringify(c));
-    } catch (err) {}
-    start(c);
+    var pin = f.pin.value.trim();
+    if (pin.length < 4) { err.textContent = "الرقم السري لازم يكون ٤ أرقام أو أكثر."; return; }
+    if (pin !== f.pin2.value.trim()) { err.textContent = "الرقمان غير متطابقين."; return; }
+    try { sessionStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (x) {}
+    start(c, function () {
+      // يُحفظ القفل فقط بعد التأكد أن الرمز يعمل
+      lockSave(c, pin).then(function () { toast("تم. من الآن تدخل من هذا الجهاز بالرقم السري فقط."); }, function () {});
+    });
+  });
+
+  var fails = 0;
+  $("[data-unlock-form]").addEventListener("submit", function (e) {
+    e.preventDefault();
+    var f = e.target, err = $("[data-unlock-error]"), btn = f.querySelector("button");
+    err.textContent = ""; btn.disabled = true; btn.textContent = "جارٍ الفتح…";
+    var wait = fails >= 3 ? Math.min(30, (fails - 2) * 5) * 1000 : 0;
+    setTimeout(function () {
+      lockOpen(f.pin.value.trim()).then(function (c) {
+        fails = 0;
+        try { sessionStorage.setItem(CFG_KEY, JSON.stringify(c)); } catch (x) {}
+        start(c, null, function (msg) { showUnlock(); err.textContent = msg; });
+      }, function (x) {
+        fails++; err.textContent = x.message; f.pin.value = ""; f.pin.focus();
+      }).then(function () { btn.disabled = false; btn.textContent = "دخول"; });
+    }, wait);
+  });
+  $("[data-forget]").addEventListener("click", function () {
+    if (!confirm("سيُحذف الدخول المحفوظ من هذا الجهاز، وتحتاج رمز وصول جديدًا. متابعة؟")) return;
+    try { localStorage.removeItem(LOCK_KEY); localStorage.removeItem(CFG_KEY); sessionStorage.removeItem(CFG_KEY); } catch (e) {}
+    showSetup();
   });
   $("[data-local-mode]").addEventListener("click", function () { start({ local: true }); });
 
-  // دخول تلقائي إن كانت البيانات محفوظة
+  // الدخول التلقائي: جلسة مفتوحة في هذا التبويب، أو دخول قديم محفوظ، وإلا الرقم السري
   try {
-    var saved = JSON.parse(localStorage.getItem(CFG_KEY) || sessionStorage.getItem(CFG_KEY) || "null");
-    if (saved && saved.token) {
-      // المستودع غيّر اسمه ليصبح الرابط مختصرًا
-      // الحساب تغيّر اسمه إلى thamerphotos: نفس الرمز يعمل، فقط نحدّث الاسم
-      if (/^thamer8418$/i.test(saved.owner || "")) {
-        saved.owner = "thamerphotos"; saved.repo = "thamerphotos.github.io";
-        try { (localStorage.getItem(CFG_KEY) ? localStorage : sessionStorage).setItem(CFG_KEY, JSON.stringify(saved)); } catch (e2) {}
-      }
-      var f = $("[data-connect-form]");
-      f.owner.value = saved.owner; f.repo.value = saved.repo; f.branch.value = saved.branch;
-      start(saved);
-    }
-  } catch (e) {}
+    var saved = JSON.parse(sessionStorage.getItem(CFG_KEY) || localStorage.getItem(CFG_KEY) || "null");
+    if (saved && saved.token) start(saved, null, function (msg) {
+      if (lockGet()) { showUnlock(); $("[data-unlock-error]").textContent = msg; }
+      else { showSetup(); $("[data-connect-error]").textContent = msg; }
+    });
+    else if (lockGet()) showUnlock();
+    else showSetup();
+  } catch (e) { showSetup(); }
 })();

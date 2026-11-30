@@ -7,7 +7,7 @@
   <title>لوحة التحكم — ثامر الحربي</title>
   <link rel="icon" type="image/png" href="../assets/logo/favicon-48.png">
   <link rel="stylesheet" href="../assets/css/style.css">
-  <link rel="stylesheet" href="admin.css">
+  <link rel="stylesheet" href="admin.css?v=202611301300">
   <script>try{var t=localStorage.getItem("ta-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 </head>
 <body class="admin">
@@ -18,18 +18,35 @@
       <span class="logo-mark" aria-hidden="true"></span>
       <p class="eyebrow">لوحة التحكم</p>
       <h1>إدارة الموقع</h1>
-      <p class="muted">اربط حساب GitHub الذي يستضيف الموقع. كل تعديل تحفظه يُنشر على الموقع خلال دقيقة تقريبًا.</p>
+      <!-- الدخول بالرقم السري (بعد أول مرة على هذا الجهاز) -->
+      <div data-unlock hidden>
+        <p class="muted">اكتب رقمك السري للدخول.</p>
+        <form class="form" data-unlock-form>
+          <label>الرقم السري<input name="pin" type="password" inputmode="numeric" required minlength="4" autocomplete="current-password" dir="ltr" class="pin-input" placeholder="••••"></label>
+          <button class="btn" type="submit">دخول</button>
+          <p class="form-error" data-unlock-error role="alert"></p>
+        </form>
+        <button class="link-btn" type="button" data-forget>نسيت الرقم السري؟ استخدم رمز وصول جديدًا</button>
+      </div>
 
-      <form class="form" data-connect-form>
-        <label>اسم المستخدم في GitHub<input name="owner" required autocomplete="username" dir="ltr" placeholder="thamerphotos"></label>
-        <label>اسم المستودع<input name="repo" required dir="ltr" placeholder="thamerphotos.github.io"></label>
-        <label>الفرع<input name="branch" required dir="ltr" value="main"></label>
-        <label>رمز الوصول (Token)<input name="token" type="password" required dir="ltr" autocomplete="off" placeholder="github_pat_…"></label>
-        <label class="check"><input type="checkbox" name="remember" checked> تذكّرني على هذا الجهاز</label>
-        <button class="btn" type="submit">اتصال</button>
-        <p class="form-error" data-connect-error role="alert"></p>
-      </form>
-
+      <!-- أول مرة على هذا الجهاز: رمز الوصول + اختيار رقم سري -->
+      <div data-setup>
+        <p class="muted">أول مرة على هذا الجهاز: الصق رمز الوصول من GitHub واختر رقمًا سريًا. بعدها تدخل بالرقم السري فقط.</p>
+        <form class="form" data-connect-form>
+          <label>رمز الوصول (Token)<input name="token" type="password" required dir="ltr" autocomplete="off" placeholder="github_pat_…"></label>
+          <label>اختر رقمًا سريًا (٤ أرقام أو أكثر)<input name="pin" type="password" inputmode="numeric" required minlength="4" autocomplete="new-password" dir="ltr" class="pin-input" placeholder="••••"></label>
+          <label>أعد كتابة الرقم السري<input name="pin2" type="password" inputmode="numeric" required minlength="4" autocomplete="new-password" dir="ltr" class="pin-input" placeholder="••••"></label>
+          <details class="adv">
+            <summary>إعدادات المستودع</summary>
+            <div class="form">
+              <label>اسم المستخدم في GitHub<input name="owner" required autocomplete="username" dir="ltr" value="thamerphotos"></label>
+              <label>اسم المستودع<input name="repo" required dir="ltr" value="thamerphotos.github.io"></label>
+              <label>الفرع<input name="branch" required dir="ltr" value="main"></label>
+            </div>
+          </details>
+          <button class="btn" type="submit">اتصال</button>
+          <p class="form-error" data-connect-error role="alert"></p>
+        </form>
       <details class="help">
         <summary>كيف أحصل على رمز الوصول؟</summary>
         <ol>
@@ -39,8 +56,9 @@
           <li>في <b>Permissions → Repository permissions</b> اجعل <b>Contents</b> على <b>Read and write</b>.</li>
           <li>اضغط <b>Generate token</b> وانسخ الرمز والصقه هنا.</li>
         </ol>
-        <p class="muted">الرمز يُحفظ في متصفحك فقط ولا يُرسل لأي جهة غير GitHub. لا تشاركه مع أحد.</p>
+        <p class="muted">الرمز يُحفظ في هذا المتصفح فقط مقفلًا برقمك السري، ولا يُرسل لأي جهة غير GitHub. احفظه في مكان آمن (مثل «كلمات السر» في الآيفون والماك) لتستخدمه على جهاز آخر، ولا تشاركه مع أحد.</p>
       </details>
+      </div>
 
       <button class="link-btn" type="button" data-local-mode>تجربة اللوحة بدون GitHub (لا يُحفظ شيء)</button>
     </div>
@@ -76,6 +94,6 @@
 
   <div class="toast" data-toast role="status" aria-live="polite"></div>
 
-  <script src="admin.js?v=202611301230"></script>
+  <script src="admin.js?v=202611301300"></script>
 </body>
 </html>

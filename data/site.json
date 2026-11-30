@@ -59,7 +59,7 @@
   {
    "id": "portraits",
    "title": "البورتريه",
-   "description": "وجوهٌ وملامح وحكايات — بورتريه شخصي وتحريري.",
+   "description": " بورتريه شخصي والعمل",
    "cover": "p03",
    "locked": true,
    "passwordHash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
@@ -69,7 +69,7 @@
   {
    "id": "events",
    "title": "المناسبات",
-   "description": "حفلات الزواج، والمؤتمرات والمعارض، والفعاليات الرسمية.",
+   "description": "الزواجات والمناسبات ",
    "cover": "w16",
    "locked": false,
    "passwordHash": "573490eccdc6a8a19879983c265a7ef41331157f13914a2dcd7ccb2eb8eb2528",
@@ -79,7 +79,7 @@
   {
    "id": "commercial",
    "title": "التجاري",
-   "description": "العقارات والمساحات، وحملات العلامات التجارية.",
+   "description": "العقارات والمعارض، وحملات العلامات التجارية",
    "cover": "r01",
    "locked": false,
    "passwordHash": "e59b5bbdf74688ae7ac4ad15cc621c75a8be1392962eeefdeefc24d15891387a",

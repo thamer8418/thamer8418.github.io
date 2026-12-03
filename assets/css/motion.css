@@ -72,8 +72,9 @@ html.via-curtain .curtain { display: grid; }
 .hero.is-in .hero-media img.is-loaded { opacity: 1; transform: scale(1.04); }
 .hero-shade { position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(to top, rgba(8, 8, 7, .88) 0%, rgba(8, 8, 7, .35) 42%, rgba(8, 8, 7, .1) 70%, rgba(8, 8, 7, .45) 100%),
-    radial-gradient(ellipse at 80% 90%, rgba(8, 8, 7, .55), transparent 60%); }
+    linear-gradient(to top, rgba(8, 8, 7, .88) 0%, rgba(8, 8, 7, .4) 42%, rgba(8, 8, 7, .15) 70%, rgba(8, 8, 7, .6) 100%),
+    radial-gradient(ellipse at 80% 90%, rgba(8, 8, 7, .55), transparent 60%),
+    rgba(8, 8, 7, .28); }   /* تعتيم خفيف للصورة كلها */
 .hero-content { position: relative; width: 100%; padding: 0 var(--gutter) clamp(90px, 13vh, 150px); will-change: transform, opacity; }
 .hero .eyebrow { color: rgba(243, 239, 231, .78); }
 .hero-title { margin: 14px 0 0; font-weight: 300; line-height: 1.08; font-size: clamp(64px, 13vw, 220px); letter-spacing: 0; }

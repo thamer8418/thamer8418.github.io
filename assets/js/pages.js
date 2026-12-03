@@ -44,9 +44,16 @@
   }).then(function () { M.lift(); }, function () { M.lift(); });
 
   Site.ready.then(function (data) {
-    if (body.classList.contains("page-home")) home(data);
-    else if (body.classList.contains("page-section")) section(data);
-    else if (body.classList.contains("page-contact")) contact(data);
+    try {
+      if (body.classList.contains("page-home")) home(data);
+      else if (body.classList.contains("page-section")) section(data);
+      else if (body.classList.contains("page-contact")) contact(data);
+    } catch (e) {
+      // أمان: لو تعطّل جزء من الصفحة، لا تبقى الصفحة سوداء
+      if (window.console) console.error(e);
+      Site.show(); M.lift();
+      document.querySelectorAll("[data-reveal]").forEach(function (el) { el.classList.add("is-in"); });
+    }
   });
 
   /* ── الرئيسية ─────────────────────────────────────────────────────────── */

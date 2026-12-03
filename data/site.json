@@ -181,18 +181,6 @@
    "color": "#97958e"
   },
   {
-   "id": "w05",
-   "section": "events",
-   "file": "wedding/w05",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "",
-   "home": false,
-   "feature": false,
-   "color": "#856355"
-  },
-  {
    "id": "w16",
    "section": "events",
    "file": "wedding/w16",
@@ -492,23 +480,11 @@
    "file": "portrait/p01",
    "w": 4024,
    "h": 6048,
-   "title": "الشماغ، من الجانب",
+   "title": "",
    "alt": "بورتريه جانبي لرجل بالشماغ الأحمر",
    "home": true,
    "feature": false,
    "color": "#9f8cb2"
-  },
-  {
-   "id": "w11",
-   "section": "events",
-   "file": "wedding/w11",
-   "w": 4832,
-   "h": 4032,
-   "title": "",
-   "alt": "",
-   "home": true,
-   "feature": false,
-   "color": "#856251"
   },
   {
    "id": "r05",
@@ -531,7 +507,7 @@
    "title": "",
    "alt": "",
    "home": true,
-   "feature": true,
+   "feature": false,
    "color": "#7f655a"
   },
   {
@@ -548,7 +524,7 @@
   },
   {
    "id": "e06",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e06",
    "w": 6048,
    "h": 4024,
@@ -649,7 +625,7 @@
   },
   {
    "id": "e11",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e11",
    "w": 6048,
    "h": 4024,
@@ -721,7 +697,7 @@
   },
   {
    "id": "e04",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e04",
    "w": 6048,
    "h": 4024,
@@ -774,7 +750,7 @@
   },
   {
    "id": "e12",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e12",
    "w": 6048,
    "h": 4024,
@@ -906,7 +882,7 @@
   },
   {
    "id": "e09",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e09",
    "w": 6048,
    "h": 4024,
@@ -930,7 +906,7 @@
   },
   {
    "id": "e10",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e10",
    "w": 6048,
    "h": 4024,
@@ -941,20 +917,8 @@
    "color": "#af9a98"
   },
   {
-   "id": "r12",
-   "section": "commercial",
-   "file": "realestate/r12",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "دورة مياه حديثة بخطوط بسيطة",
-   "home": false,
-   "feature": false,
-   "color": "#615b4e"
-  },
-  {
    "id": "e13",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e13",
    "w": 6048,
    "h": 4032,

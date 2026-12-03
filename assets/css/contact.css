@@ -5,7 +5,7 @@
 
 .cx { padding: clamp(40px, 7vw, 110px) var(--gutter) clamp(60px, 8vw, 120px); }
 .cx-head { max-width: 900px; }
-.cx-title { margin: 18px 0 0; font-family: var(--font-name); font-weight: var(--name-weight); font-size: clamp(44px, 6.4vw, 100px); line-height: 1.12; }
+.cx-title { margin: 18px 0 0; font-family: var(--font-name); font-weight: var(--name-weight); font-size: calc(clamp(44px, 6.4vw, 100px) * var(--fs-contact, 1)); line-height: 1.12; }
 .cx-intro { margin: 18px 0 0; max-width: 46ch; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.9; color: var(--ink-2); }
 .cx-intro:empty { display: none; }
 .cx-meta:empty { display: none; }

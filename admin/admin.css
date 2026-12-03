@@ -122,3 +122,8 @@ label.check input { width: 17px; height: 17px; accent-color: var(--ink); }
 .adv summary { cursor: pointer; color: var(--ink-3); font-size: 14px; }
 .adv .form { margin-top: 14px; }
 [data-unlock] .link-btn { margin-top: 18px; font-size: 14px; }
+
+/* أحجام العناوين */
+.size-field span { display: flex; justify-content: space-between; }
+.size-field b { font-weight: 400; color: var(--ink); }
+.size-field input[type=range] { width: 100%; accent-color: var(--ink); padding: 0; border: 0; background: none; }

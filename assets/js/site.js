@@ -188,6 +188,10 @@
     var st = data.settings;
     root.setAttribute("data-name-font", st.nameFont || "sans");
     if (st.logoRatio) root.style.setProperty("--logo-ratio", st.logoRatio);
+    // أحجام العناوين الكبيرة (من الإعدادات، نسبة مئوية)
+    [["sizeHome", "--fs-home"], ["sizeChoices", "--fs-choices"], ["sizeHero", "--fs-hero"], ["sizeContact", "--fs-contact"], ["sizeCta", "--fs-cta"]].forEach(function (k) {
+      var v = +st[k[0]]; if (v && v !== 100) root.style.setProperty(k[1], v / 100);
+    });
     if (st.logoVersion) root.style.setProperty("--logo-url", 'url("' + new URL("assets/logo/logo-600.png?v=" + st.logoVersion, document.baseURI).href + '")');
 
     // نصوص مشتركة ثم الكشيدة في العناوين

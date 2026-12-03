@@ -551,6 +551,13 @@
     return html;
   }
 
+  var SIZES = [
+    ["sizeCta", "الدعوة الكبيرة أسفل الصفحات (مناسبتك تستاهل…)"],
+    ["sizeHero", "عنوان غلاف القسم (البورتريه…)"],
+    ["sizeContact", "عنوان صفحة التواصل"],
+    ["sizeHome", "الاسم في الرئيسية"],
+    ["sizeChoices", "الخيارات الثلاثة في الرئيسية"]
+  ];
   function viewSettings() {
     var st = data.settings;
     return '<div class="cards">' +
@@ -581,6 +588,12 @@
       [["dark", "داكن"], ["light", "فاتح"], ["system", "حسب جهاز الزائر"]].map(function (o) {
         return '<option value="' + o[0] + '"' + ((st.defaultTheme || "dark") === o[0] ? " selected" : "") + ">" + o[1] + "</option>";
       }).join("") + "</select></label></div>" +
+      '<div class="card"><h3>أحجام العناوين</h3><p class="hint">حرّك المؤشر للتصغير أو التكبير. ١٠٠٪ هو الحجم الأصلي.</p>' +
+      SIZES.map(function (z) {
+        var v = +st[z[0]] || 100;
+        return '<label class="field size-field"><span>' + z[1] + ' <b data-size-val="' + z[0] + '">' + ar(v) + '٪</b></span>' +
+          '<input type="range" min="40" max="150" step="5" value="' + v + '" data-st="' + z[0] + '"></label>';
+      }).join("") + "</div>" +
       '<div class="card"><h3>تنبيه مهم عن الحماية</h3><p class="muted" style="margin:0">' +
       "كلمات المرور هنا «ردع» يمنع الزائر العادي، وليست حماية أمنية حقيقية: GitHub Pages يعرض كل الملفات علنًا، " +
       "ومن يعرف رابط صورة مباشر يستطيع فتحها. للخصوصية الحقيقية (مثل معارض العملاء) استخدم Cloudflare Access — الشرح في دليل الاستخدام.</p></div>" +
@@ -657,6 +670,7 @@
       changed(); return;
     }
     if (t.matches("[data-t]")) { data.texts[t.getAttribute("data-t")] = t.value; changed(); return; }
+    if (t.matches("input[type=range][data-st]")) { var k = t.getAttribute("data-st"), lb = $('[data-size-val="' + k + '"]'); if (lb) lb.textContent = ar(+t.value) + "٪"; data.settings[k] = +t.value; changed(); return; }
     if (t.matches("[data-c]")) { data.contact[t.getAttribute("data-c")] = t.value.trim(); changed(); return; }
   });
 
@@ -734,7 +748,7 @@
         });
         return;
       } else if (t.type === "checkbox") data.settings[key] = t.checked;
-      else if (key === "kashidaLength") data.settings[key] = +t.value;
+      else if (key === "kashidaLength" || t.type === "range") data.settings[key] = +t.value;
       else {
         data.settings[key] = t.value;
         var pv = $('[data-preview="' + key + '"]');

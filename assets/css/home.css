@@ -46,7 +46,7 @@ html.home-calm .site-header.is-compact { background: transparent; border-color: 
   opacity: 0; animation: glowBreath 6s ease-in-out 1.6s infinite; }
 @keyframes glowBreath { 0%, 100% { opacity: .35; transform: scale(.96); } 50% { opacity: .8; transform: scale(1.04); } }
 
-.home-name { margin: clamp(18px, 2.6vw, 30px) 0 0; font-family: var(--font-name); font-weight: var(--name-weight); font-size: clamp(34px, 4.4vw, 62px); line-height: 1.25; }
+.home-name { margin: clamp(18px, 2.6vw, 30px) 0 0; font-family: var(--font-name); font-weight: var(--name-weight); font-size: calc(clamp(34px, 4.4vw, 62px) * var(--fs-home, 1)); line-height: 1.25; }
 .home-role { margin: 4px 0 0; font-size: clamp(15px, 1.2vw, 18px); color: var(--ink-2); }
 
 /* الخيارات الثلاثة */
@@ -59,7 +59,7 @@ html.home-calm .site-header.is-compact { background: transparent; border-color: 
   transition: color .4s var(--ease);
 }
 .choice-num { font-size: 13px; color: var(--ink-3); transition: color .4s; }
-.choice-title { font-size: clamp(28px, 3vw, 44px); font-weight: 400; line-height: 1.35; }
+.choice-title { font-size: calc(clamp(28px, 3vw, 44px) * var(--fs-choices, 1)); font-weight: 400; line-height: 1.35; }
 .choice-line { font-size: 14px; color: var(--ink-3); max-width: 24ch; line-height: 1.7; }
 .choice-go { display: inline-flex; gap: 8px; align-items: center; margin-top: 6px; font-size: 14px; color: var(--accent);
   opacity: 0; transform: translateY(6px); transition: opacity .4s var(--ease), transform .6s var(--ease-out); }

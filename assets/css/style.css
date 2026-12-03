@@ -210,7 +210,8 @@ html.is-loading main { visibility: hidden; }
 /* 9. العارض بملء الشاشة -------------------------------------------------------- */
 .lightbox {
   position: fixed; inset: 0; z-index: 100;
-  background: var(--veil); color: var(--ink);
+  background: rgba(8, 8, 7, .78); color: #f3efe7;
+  -webkit-backdrop-filter: blur(18px) saturate(.9); backdrop-filter: blur(18px) saturate(.9);
   display: grid; grid-template-rows: auto 1fr auto;
   opacity: 0; visibility: hidden;
   transition: opacity .5s var(--ease), visibility 0s linear .5s;
@@ -218,9 +219,9 @@ html.is-loading main { visibility: hidden; }
 }
 .lightbox.is-open { opacity: 1; visibility: visible; transition: opacity .5s var(--ease), visibility 0s; }
 .lb-top, .lb-bottom { display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 16px var(--gutter); }
-.lb-count { font-size: 15px; color: var(--ink-2); }
-.lb-btn { font-size: 15px; color: var(--ink-2); padding: 10px 0; transition: color .3s; }
-.lb-btn:hover { color: var(--ink); }
+.lb-count { font-size: 15px; color: rgba(243, 239, 231, .7); }
+.lb-btn { font-size: 15px; color: rgba(243, 239, 231, .7); padding: 10px 0; transition: color .3s; }
+.lb-btn:hover { color: #f3efe7; }
 .lb-stage { position: relative; display: flex; align-items: center; justify-content: center; min-height: 0; padding: 0 var(--gutter); touch-action: pan-y; }
 .lb-stage img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; user-select: none; -webkit-user-drag: none; transition: opacity .45s var(--ease), transform .6s var(--ease-out); }
 .lb-stage img.is-leaving { opacity: 0; transform: scale(.985); }

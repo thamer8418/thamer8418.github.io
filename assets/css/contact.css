@@ -1,83 +1,81 @@
 /* ==========================================================================
-   contact.css — صفحة للحجز والتواصل
-   افتتاحية بعنوان كبير وزر واتساب واضح · بطاقات التواصل · خطوات الحجز · مجالات التصوير
+   contact.css — للحجز والتواصل (مختصرة)
+   عنوان ونبذة · نموذج حجز بقوائم منسدلة يرسل إلى واتساب · واتساب والبريد
    ========================================================================== */
 
-.cx { padding: clamp(40px, 7vw, 110px) var(--gutter) 0; }
-.cx-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 110px); align-items: end; }
-.cx-title { margin: 18px 0 0; font-family: var(--font-name); font-weight: var(--name-weight); font-size: clamp(46px, 7.4vw, 118px); line-height: 1.12; }
-.cx-intro { margin: 0; max-width: 40ch; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.9; color: var(--ink-2); }
-.cx-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-.cx-btn {
-  display: inline-flex; align-items: center; gap: 12px;
-  padding: 15px 24px; border-radius: 999px; font-size: 16px;
-  background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
-  transition: transform .5s var(--ease-out), background-color .3s, color .3s;
-}
-.cx-btn svg { width: 20px; height: 20px; flex: none; }
-.cx-btn:hover { transform: translateY(-2px); }
-.cx-btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.cx-btn.ghost:hover { border-color: var(--ink); }
-.cx-meta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 22px; font-size: 14px; color: var(--ink-3); }
+.cx { padding: clamp(40px, 7vw, 110px) var(--gutter) clamp(60px, 8vw, 120px); }
+.cx-head { max-width: 900px; }
+.cx-title { margin: 18px 0 0; font-family: var(--font-name); font-weight: var(--name-weight); font-size: clamp(44px, 6.4vw, 100px); line-height: 1.12; }
+.cx-intro { margin: 18px 0 0; max-width: 46ch; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.9; color: var(--ink-2); }
+.cx-intro:empty { display: none; }
+.cx-meta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; font-size: 14px; color: var(--ink-3); }
 .cx-meta span { display: inline-flex; align-items: center; gap: 8px; }
 .cx-meta span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-/* بطاقات التواصل */
-.cx-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin-top: clamp(56px, 8vw, 110px); background: var(--line); border: 1px solid var(--line); }
+.cx-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(44px, 6vw, 80px); align-items: start; }
+
+/* نموذج الحجز */
+.cx-book { border: 1px solid var(--line); padding: clamp(22px, 3vw, 40px); background: var(--bg-raised); }
+.cx-book h2 { margin: 0; font-weight: 400; font-size: clamp(26px, 2.6vw, 36px); }
+.cx-book-intro { margin: 8px 0 0; font-size: 15px; line-height: 1.8; color: var(--ink-2); }
+.cx-book-intro:empty { display: none; }
+.cx-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 18px 20px; margin-top: 26px; }
+.cx-field { display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.cx-field.full { grid-column: 1 / -1; }
+.cx-field em { font-style: normal; color: var(--ink-3); }
+.cx-field select, .cx-field input, .cx-field textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+  background: var(--bg); border: 1px solid var(--line); border-radius: 0;
+  padding: 13px 14px; transition: border-color .3s;
+}
+.cx-field textarea { resize: vertical; min-height: 96px; line-height: 1.7; }
+.cx-field select {
+  -webkit-appearance: none; appearance: none; cursor: pointer; padding-left: 40px;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: 18px 52%, 23px 52%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+.cx-field select:invalid { color: var(--ink-3); }
+.cx-field select option { color: var(--ink); }
+.cx-field input[type=date] { min-height: 50px; }
+.cx-field select:focus, .cx-field input:focus, .cx-field textarea:focus { outline: none; border-color: var(--ink); }
+.cx-field.is-missing select, .cx-field.is-missing input { border-color: var(--danger, #b4483c); }
+.cx-error { min-height: 1.4em; margin: 14px 0 0; font-size: 14px; color: var(--danger, #b4483c); }
+.cx-book-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; margin-top: 6px; }
+.cx-mail { font-size: 15px; color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; }
+.cx-mail:hover { color: var(--ink); }
+
+.cx-btn {
+  display: inline-flex; align-items: center; gap: 12px;
+  padding: 15px 26px; border-radius: 999px; font: inherit; font-size: 16px; cursor: pointer;
+  background: var(--ink); color: var(--bg); border: 1px solid var(--ink);
+  transition: transform .5s var(--ease-out);
+}
+.cx-btn svg { width: 20px; height: 20px; flex: none; }
+.cx-btn:hover { transform: translateY(-2px); }
+
+/* تواصل مباشر */
+.cx-direct-lbl { margin: 0 0 14px; font-size: 14px; color: var(--ink-3); }
+.cx-cards { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .cx-card {
-  position: relative; display: grid; align-content: space-between; gap: 40px; min-height: 230px;
-  padding: clamp(22px, 2.6vw, 36px); background: var(--bg); color: var(--ink);
+  position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px;
+  padding: 24px 26px; padding-left: 56px; background: var(--bg); color: var(--ink);
   transition: background-color .5s var(--ease);
 }
-.cx-card .ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); color: var(--ink); transition: background-color .4s, color .4s, border-color .4s; }
+.cx-card .ic { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--line); transition: background-color .4s, color .4s, border-color .4s; }
 .cx-card .ic svg { width: 21px; height: 21px; }
 .cx-card .lbl { font-size: 14px; color: var(--ink-3); }
-.cx-card .val { display: block; margin-top: 6px; font-size: clamp(19px, 1.7vw, 24px); overflow-wrap: anywhere; }
-.cx-card .go { position: absolute; top: clamp(22px, 2.6vw, 36px); left: clamp(22px, 2.6vw, 36px); font-size: 20px; color: var(--ink-3); transition: transform .6s var(--ease-out), color .3s; }
-a.cx-card:hover { background: var(--bg-raised); }
-a.cx-card:hover .ic { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-a.cx-card:hover .go { transform: translate(-5px, -5px); color: var(--accent); }
-.cx-card.is-empty .val { color: var(--ink-3); font-size: 16px; }
-
-/* أقسام فرعية */
-.cx-block { margin-top: clamp(80px, 10vw, 150px); }
-.cx-block-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
-.cx-block-head h2 { margin: 0; font-weight: 400; font-size: clamp(26px, 3vw, 42px); }
-.cx-block-head span { font-size: 14px; color: var(--ink-3); }
-
-.cx-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
-.cx-steps li { padding: 28px clamp(16px, 2vw, 28px) 10px 0; }
-.cx-steps li + li { border-inline-start: 1px solid var(--line); padding-inline-start: clamp(16px, 2vw, 28px); }
-.cx-steps .n { font-size: 14px; color: var(--accent); }
-.cx-steps h3 { margin: 10px 0 8px; font-weight: 400; font-size: clamp(20px, 1.8vw, 26px); }
-.cx-steps p { margin: 0; font-size: 15px; line-height: 1.85; color: var(--ink-2); }
-
-.cx-worlds { list-style: none; margin: 0; padding: 0; }
-.cx-worlds a { display: grid; grid-template-columns: 3.5em minmax(0, 1fr) minmax(0, 1.2fr) auto; align-items: baseline; gap: 18px; padding: 26px 0; border-bottom: 1px solid var(--line); color: var(--ink); transition: padding .6s var(--ease-out), color .3s; }
-.cx-worlds .n { font-size: 14px; color: var(--ink-3); }
-.cx-worlds .t { font-size: clamp(26px, 3vw, 44px); line-height: 1.3; }
-.cx-worlds .d { font-size: 15px; color: var(--ink-2); }
-.cx-worlds .a { font-size: 20px; color: var(--ink-3); transition: transform .6s var(--ease-out), color .3s; }
-.cx-worlds a:hover { padding-inline-start: 14px; color: var(--accent); }
-.cx-worlds a:hover .a { transform: translateX(-8px); color: var(--accent); }
+.cx-card .val { display: block; margin-top: 4px; font-size: clamp(17px, 1.5vw, 21px); overflow-wrap: anywhere; }
+.cx-card .go { position: absolute; top: 50%; left: 24px; transform: translateY(-50%); font-size: 20px; color: var(--ink-3); transition: transform .6s var(--ease-out), color .3s; }
+.cx-card:hover { background: var(--bg-raised); }
+.cx-card:hover .ic { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.cx-card:hover .go { transform: translate(-5px, -50%); color: var(--accent); }
 
 @media (max-width: 1024px) {
-  .cx-head { grid-template-columns: 1fr; align-items: start; }
-  .cx-steps { grid-template-columns: 1fr 1fr; }
-  .cx-steps li:nth-child(3) { border-inline-start: 0; padding-inline-start: 0; }
+  .cx-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 760px) {
   .cx { padding-top: 24px; }
-  .cx-actions .cx-btn { flex: 1 1 100%; justify-content: center; }
-  .cx-cards { grid-template-columns: 1fr; }
-  .cx-card { min-height: 0; gap: 18px; grid-template-columns: auto 1fr; align-items: center; padding-left: 52px; }
-  .cx-card .val { font-size: 18px; }
-  .cx-card .go { top: 50%; transform: translateY(-50%); }
-  a.cx-card:hover .go { transform: translate(-5px, -50%); }
-  .cx-steps { grid-template-columns: 1fr; }
-  .cx-steps li, .cx-steps li + li { border-inline-start: 0; padding: 22px 0 6px; border-top: 1px solid var(--line); }
-  .cx-steps li:first-child { border-top: 0; }
-  .cx-worlds a { grid-template-columns: 2.5em 1fr auto; gap: 4px 12px; }
-  .cx-worlds .d { grid-column: 2 / 3; }
-  .cx-worlds .a { grid-row: 1; grid-column: 3; }
+  .cx-fields { grid-template-columns: 1fr; }
+  .cx-book-actions .cx-btn { flex: 1 1 100%; justify-content: center; }
+  .cx-book-actions { justify-content: center; }
 }

@@ -487,15 +487,15 @@
       ["text", "contactEyebrow", "سطر صغير أعلى الصفحة"],
       ["text", "contactTitle", "العنوان الكبير"],
       ["area", "contactIntro", "النبذة"],
-      ["text", "whatsappCta", "زر واتساب"],
-      ["text", "emailCta", "زر البريد"],
+      ["text", "whatsappCta", "عنوان بطاقة واتساب"],
+      ["text", "emailCta", "عنوان بطاقة البريد"],
       ["text", "responseNote", "ملاحظة بجانب المدينة (مثل: أرد خلال يوم)"],
-      ["text", "stepsTitle", "عنوان خطوات الحجز"],
-      ["text", "step1", "الخطوة ١"], ["area", "step1Text", "شرح الخطوة ١"],
-      ["text", "step2", "الخطوة ٢"], ["area", "step2Text", "شرح الخطوة ٢"],
-      ["text", "step3", "الخطوة ٣"], ["area", "step3Text", "شرح الخطوة ٣"],
-      ["text", "step4", "الخطوة ٤"], ["area", "step4Text", "شرح الخطوة ٤ (اتركها فارغة لإخفائها)"],
-      ["text", "worldsTitle", "عنوان قائمة مجالات التصوير"],
+      ["text", "bookTitle", "عنوان نموذج الحجز"],
+      ["area", "bookIntro", "سطر تحت عنوان النموذج (اختياري)"],
+      ["area", "bookCities", "خيارات «المدينة» (افصل بينها بفاصلة ،)"],
+      ["area", "bookDurations", "خيارات «المدة» (افصل بينها بفاصلة ،)"],
+      ["text", "bookSubmit", "زر إرسال الطلب"],
+      ["text", "directTitle", "عنوان التواصل المباشر"],
       ["photo", "contactPhoto", "صورة المشاركة عند إرسال رابط صفحة التواصل (لا تظهر في الصفحة)"]
     ] },
     { title: "أسفل كل الصفحات", items: [
@@ -516,7 +516,6 @@
     ["whatsapp", "رقم واتساب (أرقام فقط مع رمز الدولة، مثل 966555387138)", "ltr"],
     ["whatsappDisplay", "طريقة عرض الرقم (مثل ‎+966 55 538 7138)", "ltr"],
     ["whatsappMessage", "الرسالة الجاهزة في واتساب"],
-    ["instagram", "حساب إنستقرام (بدون @)", "ltr"],
     ["city", "المدينة"]
   ];
   function photoById(id) { return data.photos.filter(function (p) { return p.id === id; })[0]; }

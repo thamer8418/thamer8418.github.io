@@ -28,7 +28,7 @@
   <link rel="preload" href="assets/fonts/thmanyahserifdisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=202612040010">
   <link rel="stylesheet" href="assets/css/motion.css?v=202612040040">
-  <link rel="stylesheet" href="assets/css/contact.css?v=202611272332">
+  <link rel="stylesheet" href="assets/css/contact.css?v=202612040100">
   <script>
     /* يضبط الوضع الفاتح/الداكن قبل ظهور الصفحة لتفادي الوميض */
     (function () {
@@ -72,28 +72,37 @@
   <main id="main">
     <section class="cx" aria-labelledby="contact-title">
       <div class="cx-head">
-        <div>
-          <p class="chapter-num" data-reveal data-text="contactEyebrow">للحجز والتواصل</p>
-          <h1 class="cx-title" id="contact-title" data-split data-kashida data-text="contactTitle">لنصنع صورًا تبقى</h1>
-        </div>
-        <div>
-          <p class="cx-intro" data-reveal style="--rd:250ms" data-text="contactIntro"></p>
-          <div class="cx-actions" data-reveal style="--rd:400ms" data-actions></div>
-          <div class="cx-meta" data-reveal style="--rd:520ms" data-meta></div>
-        </div>
+        <p class="chapter-num" data-reveal data-text="contactEyebrow">للحجز والتواصل</p>
+        <h1 class="cx-title" id="contact-title" data-split data-kashida data-text="contactTitle">لنصنع صورًا تبقى</h1>
+        <p class="cx-intro" data-reveal style="--rd:250ms" data-text="contactIntro"></p>
+        <div class="cx-meta" data-reveal style="--rd:400ms" data-meta></div>
       </div>
 
-      <!-- بطاقات التواصل: تُبنى من «بيانات التواصل» في لوحة التحكم -->
-      <div class="cx-cards" data-reveal data-cards></div>
+      <div class="cx-grid">
+        <!-- نموذج الحجز: يرسل الطلب جاهزًا إلى واتساب -->
+        <form class="cx-book" data-reveal data-book novalidate>
+          <h2 data-text="bookTitle">احجز موعدك</h2>
+          <p class="cx-book-intro" data-text="bookIntro"></p>
+          <div class="cx-fields">
+            <label class="cx-field"><span>نوع التصوير</span><select name="type" required data-opt-types></select></label>
+            <label class="cx-field"><span>المدينة</span><select name="city" required data-opt-cities></select></label>
+            <label class="cx-field"><span>المدة</span><select name="duration" required data-opt-durations></select></label>
+            <label class="cx-field"><span>التاريخ</span><input name="date" type="date"></label>
+            <label class="cx-field full"><span>الاسم</span><input name="name" required autocomplete="name" placeholder="اسمك الكريم"></label>
+            <label class="cx-field full"><span>تفاصيل إضافية <em>(اختياري)</em></span><textarea name="notes" rows="3" placeholder="مثل: المكان، عدد الأشخاص، الوقت المفضّل"></textarea></label>
+          </div>
+          <p class="cx-error" data-book-error role="alert"></p>
+          <div class="cx-book-actions">
+            <button class="cx-btn" type="submit" data-book-wa></button>
+            <a class="cx-mail" data-book-mail href="#">أو أرسله بالبريد</a>
+          </div>
+        </form>
 
-      <div class="cx-block">
-        <div class="cx-block-head"><h2 data-text="stepsTitle">كيف نعمل معًا</h2><span data-reveal>٤ خطوات</span></div>
-        <ol class="cx-steps" data-steps></ol>
-      </div>
-
-      <div class="cx-block">
-        <div class="cx-block-head"><h2 data-text="worldsTitle">ماذا أصوّر</h2></div>
-        <ul class="cx-worlds" data-worlds></ul>
+        <!-- تواصل مباشر -->
+        <div class="cx-direct" data-reveal style="--rd:200ms">
+          <p class="cx-direct-lbl" data-text="directTitle">أو تواصل مباشرة</p>
+          <div class="cx-cards" data-cards></div>
+        </div>
       </div>
     </section>
   </main>
@@ -108,6 +117,6 @@
   </footer>
   <script src="assets/js/motion.js?v=202611272332"></script>
   <script src="assets/js/site.js?v=202611272332"></script>
-  <script src="assets/js/pages.js?v=202611272332"></script>
+  <script src="assets/js/pages.js?v=202612040100"></script>
 </body>
 </html>

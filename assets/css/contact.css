@@ -8,11 +8,12 @@
 .cx-title { margin: 18px 0 0; font-family: var(--font-name); font-weight: var(--name-weight); font-size: clamp(44px, 6.4vw, 100px); line-height: 1.12; }
 .cx-intro { margin: 18px 0 0; max-width: 46ch; font-size: clamp(17px, 1.45vw, 20px); line-height: 1.9; color: var(--ink-2); }
 .cx-intro:empty { display: none; }
+.cx-meta:empty { display: none; }
 .cx-meta { display: flex; flex-wrap: wrap; gap: 8px 26px; margin-top: 18px; font-size: 14px; color: var(--ink-3); }
 .cx-meta span { display: inline-flex; align-items: center; gap: 8px; }
 .cx-meta span::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
-.cx-grid { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr); gap: clamp(28px, 4vw, 64px); margin-top: clamp(44px, 6vw, 80px); align-items: start; }
+.cx-grid { display: grid; gap: clamp(28px, 4vw, 48px); margin-top: clamp(40px, 5vw, 70px); max-width: 1000px; }
 
 /* نموذج الحجز */
 .cx-book { border: 1px solid var(--line); padding: clamp(22px, 3vw, 40px); background: var(--bg-raised); }
@@ -54,8 +55,7 @@
 .cx-btn:hover { transform: translateY(-2px); }
 
 /* تواصل مباشر */
-.cx-direct-lbl { margin: 0 0 14px; font-size: 14px; color: var(--ink-3); }
-.cx-cards { display: grid; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.cx-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .cx-card {
   position: relative; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 18px;
   padding: 24px 26px; padding-left: 56px; background: var(--bg); color: var(--ink);

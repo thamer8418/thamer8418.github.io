@@ -28,7 +28,7 @@
   <link rel="preload" href="assets/fonts/thmanyahserifdisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=202612040010">
   <link rel="stylesheet" href="assets/css/motion.css?v=202612040040">
-  <link rel="stylesheet" href="assets/css/contact.css?v=202612040100">
+  <link rel="stylesheet" href="assets/css/contact.css?v=202612040200">
   <script>
     /* يضبط الوضع الفاتح/الداكن قبل ظهور الصفحة لتفادي الوميض */
     (function () {
@@ -79,8 +79,13 @@
       </div>
 
       <div class="cx-grid">
+        <!-- تواصل مباشر: واتساب والبريد -->
+        <div class="cx-direct" data-reveal>
+          <div class="cx-cards" data-cards></div>
+        </div>
+
         <!-- نموذج الحجز: يرسل الطلب جاهزًا إلى واتساب -->
-        <form class="cx-book" data-reveal data-book novalidate>
+        <form class="cx-book" data-reveal style="--rd:150ms" data-book novalidate>
           <h2 data-text="bookTitle">احجز موعدك</h2>
           <p class="cx-book-intro" data-text="bookIntro"></p>
           <div class="cx-fields">
@@ -98,11 +103,6 @@
           </div>
         </form>
 
-        <!-- تواصل مباشر -->
-        <div class="cx-direct" data-reveal style="--rd:200ms">
-          <p class="cx-direct-lbl" data-text="directTitle">أو تواصل مباشرة</p>
-          <div class="cx-cards" data-cards></div>
-        </div>
       </div>
     </section>
   </main>

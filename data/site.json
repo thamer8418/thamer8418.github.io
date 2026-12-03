@@ -4,8 +4,8 @@
   "passwordHash": "057ba03d6c44104863dc7361fe4578965d1887360f90a0895882e58a6248fc86",
   "rememberUnlock": "session",
   "defaultTheme": "dark",
-  "heroPhoto": "share4",
-  "contactPhoto": "share4",
+  "heroPhoto": "pmx2bypw924w3",
+  "contactPhoto": "pmwkmm1c4z69d",
   "nameFont": "serif-display",
   "kashida": true,
   "kashidaLength": 5,
@@ -13,7 +13,7 @@
  },
  "texts": {
   "siteTitle": "ثامر الحربي — مصوّر فوتوغرافي",
-  "siteDescription": "أعمال المصوّر ثامر الحربي: حفلات الزواج، والمعارض والفعاليات، والبورتريه، والعقارات.",
+  "siteDescription": "موقع المصور ثامر الحربي زواجات والمعارض والفعاليات والبورتريه والعقارات",
   "homeEyebrow": "مصوّر فوتوغرافي",
   "homeTitle": "ثامر الحربي",
   "homeIntro": "حفلات الزواج، والمعارض والفعاليات، والبورتريه، والعقارات",
@@ -23,7 +23,7 @@
   "contactEyebrow": "للحجز والتواصل",
   "contactRole": "مصوّر فوتوغرافي",
   "contactIntro": "أخبرني عن مناسبتك وتاريخها، وأعود إليك بالتفاصيل والتوفّر في أقرب وقت",
-  "footerTagline": "لنحك قصتكم",
+  "footerTagline": "",
   "scrollHint": "مرّر للاستكشاف",
   "footerCtaLead": "عندك مناسبة قادمة؟",
   "footerCtaTitle": "",
@@ -1154,28 +1154,11 @@
    "home": false,
    "feature": false,
    "color": "#aaaaaa"
-  },
-  {
-   "id": "share4",
-   "section": "_site",
-   "file": "site/share4",
-   "w": 1200,
-   "h": 630,
-   "widths": [
-    800,
-    1200
-   ],
-   "fmt": "jpg",
-   "title": "صورة المشاركة",
-   "alt": "",
-   "home": false,
-   "feature": false,
-   "color": "#1d1a16"
   }
  ],
  "share": {
-  "home": "share4",
-  "contact": "share4",
+  "home": "pmx2bypw924w3",
+  "contact": "pmwkmm1c4z69d",
   "events": "w16",
   "portraits": "pmx7z97vemzmb",
   "commercial": "r01"

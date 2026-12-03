@@ -60,7 +60,7 @@
    "id": "portraits",
    "title": "البورتريه",
    "description": " بورتريه شخصي والعمل",
-   "cover": "p03",
+   "cover": "",
    "locked": true,
    "passwordHash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
    "effect": "spotlight",
@@ -114,7 +114,7 @@
   },
   {
    "id": "p03",
-   "section": "portraits",
+   "section": "events",
    "file": "portrait/p03",
    "w": 4412,
    "h": 3412,
@@ -138,7 +138,7 @@
   },
   {
    "id": "e01",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e01",
    "w": 6048,
    "h": 4024,
@@ -270,7 +270,7 @@
   },
   {
    "id": "p09",
-   "section": "portraits",
+   "section": "events",
    "file": "portrait/p09",
    "w": 6048,
    "h": 4024,
@@ -335,7 +335,7 @@
   },
   {
    "id": "e07",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e07",
    "w": 6048,
    "h": 4024,
@@ -347,7 +347,7 @@
   },
   {
    "id": "p05",
-   "section": "portraits",
+   "section": "events",
    "file": "portrait/p05",
    "w": 4024,
    "h": 6048,
@@ -419,7 +419,7 @@
   },
   {
    "id": "p07",
-   "section": "portraits",
+   "section": "events",
    "file": "portrait/p07",
    "w": 6048,
    "h": 4024,
@@ -476,7 +476,7 @@
     1600,
     1920
    ],
-   "title": "ثقة هادئة",
+   "title": "",
    "alt": "صورة طولية لرجل بالبشت والشماغ في الحفل",
    "home": false,
    "feature": false,
@@ -520,7 +520,7 @@
   },
   {
    "id": "p11",
-   "section": "portraits",
+   "section": "events",
    "file": "portrait/p11",
    "w": 6048,
    "h": 4032,
@@ -596,7 +596,7 @@
    "file": "portrait/p08",
    "w": 4024,
    "h": 6048,
-   "title": "تحريري",
+   "title": "",
    "alt": "عارض بمعطف أبيض في لقطة تحريرية",
    "home": false,
    "feature": false,
@@ -616,7 +616,7 @@
   },
   {
    "id": "e05",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e05",
    "w": 6048,
    "h": 4024,
@@ -930,7 +930,7 @@
   "home": "pmx2bypw924w3",
   "contact": "pmwkmm1c4z69d",
   "events": "w16",
-  "portraits": "p03",
+  "portraits": "p01",
   "commercial": "r01"
  }
 }

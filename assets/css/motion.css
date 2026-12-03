@@ -69,9 +69,9 @@ html.via-curtain .curtain { display: grid; }
 }
 .hero-media { position: absolute; inset: -6% 0; z-index: -2; will-change: transform; }
 .hero-media img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.18); transition: opacity 1.4s var(--ease), transform 2.6s var(--ease-expo); }
-.hero.is-in .hero-media img.is-loaded { opacity: 1; transform: scale(1.08); }
+.hero.is-in .hero-media img.is-loaded { opacity: 1; transform: scale(1.05); }
 /* أوت فوكس خفيف لصورة الغلاف حتى يبرز العنوان */
-.hero-media img { filter: blur(6px); }
+.hero-media img { filter: blur(3px); }
 .hero-shade { position: absolute; inset: 0; z-index: -1;
   background:
     linear-gradient(to top, rgba(8, 8, 7, .88) 0%, rgba(8, 8, 7, .4) 42%, rgba(8, 8, 7, .15) 70%, rgba(8, 8, 7, .6) 100%),

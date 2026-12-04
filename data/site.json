@@ -995,18 +995,6 @@
    "color": "#a3876e"
   },
   {
-   "id": "w15",
-   "section": "events",
-   "file": "wedding/w15",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "العريس مبتسمًا في قاعة مزخرفة بين الضيوف",
-   "home": false,
-   "feature": false,
-   "color": "#9a8372"
-  },
-  {
    "id": "w09",
    "section": "events",
    "file": "wedding/w09",
@@ -1070,18 +1058,6 @@
    "home": false,
    "feature": false,
    "color": "#7f7a72"
-  },
-  {
-   "id": "w13",
-   "section": "events",
-   "file": "wedding/w13",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "العريس واقفًا في القاعة، تفصيل البشت واليد",
-   "home": false,
-   "feature": true,
-   "color": "#675342"
   },
   {
    "id": "w18",

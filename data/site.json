@@ -511,7 +511,7 @@
   },
   {
    "id": "pmx9hq66ji6va",
-   "section": "portraits",
+   "section": "events",
    "file": "portraits/pmx9hq66ji6va",
    "w": 6048,
    "h": 4032,
@@ -529,7 +529,7 @@
   },
   {
    "id": "pmx9hpa7l2p6v",
-   "section": "portraits",
+   "section": "events",
    "file": "portraits/pmx9hpa7l2p6v",
    "w": 6048,
    "h": 4032,
@@ -1345,7 +1345,7 @@
   "home": "pmx2bypw924w3",
   "contact": "pmwkmm1c4z69d",
   "events": "w16",
-  "portraits": "pmx9hq66ji6va",
+  "portraits": "pmx7z97vemzmb",
   "commercial": "r01"
  }
 }

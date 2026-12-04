@@ -457,7 +457,7 @@
   },
   {
    "id": "pmx9h3o755lil",
-   "section": "portraits",
+   "section": "events",
    "file": "portraits/pmx9h3o755lil",
    "w": 4024,
    "h": 6048,
@@ -475,7 +475,7 @@
   },
   {
    "id": "pmx9h1ll2obd9",
-   "section": "portraits",
+   "section": "events",
    "file": "portraits/pmx9h1ll2obd9",
    "w": 6048,
    "h": 4032,
@@ -493,7 +493,7 @@
   },
   {
    "id": "pmx9h0aoj57kz",
-   "section": "portraits",
+   "section": "events",
    "file": "portraits/pmx9h0aoj57kz",
    "w": 6048,
    "h": 4032,
@@ -1309,7 +1309,7 @@
   "home": "pmx2bypw924w3",
   "contact": "pmwkmm1c4z69d",
   "events": "w16",
-  "portraits": "pmx9h3o755lil",
+  "portraits": "pmx7z97vemzmb",
   "commercial": "r01"
  }
 }

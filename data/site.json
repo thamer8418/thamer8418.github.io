@@ -456,6 +456,24 @@
    "color": "#d9d9d9"
   },
   {
+   "id": "pmx9h3o755lil",
+   "section": "portraits",
+   "file": "portraits/pmx9h3o755lil",
+   "w": 4024,
+   "h": 6048,
+   "widths": [
+    800,
+    1600,
+    2400
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#eef6fd"
+  },
+  {
    "id": "pmx9h1ll2obd9",
    "section": "portraits",
    "file": "portraits/pmx9h1ll2obd9",
@@ -1291,7 +1309,7 @@
   "home": "pmx2bypw924w3",
   "contact": "pmwkmm1c4z69d",
   "events": "w16",
-  "portraits": "pmx9h1ll2obd9",
+  "portraits": "pmx9h3o755lil",
   "commercial": "r01"
  }
 }

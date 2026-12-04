@@ -384,24 +384,6 @@
    "color": "#de89a5"
   },
   {
-   "id": "pmx9gl4sc4q28",
-   "section": "events",
-   "file": "portraits/pmx9gl4sc4q28",
-   "w": 1920,
-   "h": 1277,
-   "widths": [
-    800,
-    1600,
-    1920
-   ],
-   "fmt": "jpg",
-   "title": "",
-   "alt": "",
-   "home": false,
-   "feature": false,
-   "color": "#e8e2d3"
-  },
-  {
    "id": "pmx9gl4ttaqce",
    "section": "events",
    "file": "portraits/pmx9gl4ttaqce",
@@ -472,6 +454,42 @@
    "home": false,
    "feature": false,
    "color": "#d9d9d9"
+  },
+  {
+   "id": "pmx9h1ll2obd9",
+   "section": "portraits",
+   "file": "portraits/pmx9h1ll2obd9",
+   "w": 6048,
+   "h": 4032,
+   "widths": [
+    800,
+    1600,
+    2400
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#fba3c1"
+  },
+  {
+   "id": "pmx9h0aoj57kz",
+   "section": "portraits",
+   "file": "portraits/pmx9h0aoj57kz",
+   "w": 6048,
+   "h": 4032,
+   "widths": [
+    800,
+    1600,
+    2400
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#d6cfd6"
   },
   {
    "id": "pmx7z97vemzmb",
@@ -1273,7 +1291,7 @@
   "home": "pmx2bypw924w3",
   "contact": "pmwkmm1c4z69d",
   "events": "w16",
-  "portraits": "pmx7z97vemzmb",
+  "portraits": "pmx9h1ll2obd9",
   "commercial": "r01"
  }
 }

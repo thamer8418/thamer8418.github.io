@@ -97,18 +97,6 @@
    "color": "#554231"
   },
   {
-   "id": "w02",
-   "section": "events",
-   "file": "wedding/w02",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "",
-   "home": false,
-   "feature": false,
-   "color": "#694f33"
-  },
-  {
    "id": "p03",
    "section": "events",
    "file": "portrait/p03",
@@ -119,30 +107,6 @@
    "home": true,
    "feature": false,
    "color": "#774d54"
-  },
-  {
-   "id": "w07",
-   "section": "events",
-   "file": "wedding/w07",
-   "w": 6048,
-   "h": 4024,
-   "title": "",
-   "alt": "",
-   "home": true,
-   "feature": false,
-   "color": "#b38a76"
-  },
-  {
-   "id": "e01",
-   "section": "commercial",
-   "file": "events/e01",
-   "w": 6048,
-   "h": 4024,
-   "title": "",
-   "alt": "منصة مؤتمر ليب بإضاءة وردية وزرقاء قبل دخول الحضور",
-   "home": true,
-   "feature": true,
-   "color": "#6e5958"
   },
   {
    "id": "w14",
@@ -203,6 +167,311 @@
    "home": false,
    "feature": false,
    "color": "#7c3f93"
+  },
+  {
+   "id": "pmx9gl2c0z0pg",
+   "section": "portraits",
+   "file": "portraits/pmx9gl2c0z0pg",
+   "w": 3840,
+   "h": 2988,
+   "widths": [
+    800,
+    1600,
+    2400
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#141319"
+  },
+  {
+   "id": "pmx9gl2ikang8",
+   "section": "portraits",
+   "file": "portraits/pmx9gl2ikang8",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#d9ccd8"
+  },
+  {
+   "id": "pmx9gl2lto8ue",
+   "section": "portraits",
+   "file": "portraits/pmx9gl2lto8ue",
+   "w": 1920,
+   "h": 2886,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#59545b"
+  },
+  {
+   "id": "pmx9gl2oshbu8",
+   "section": "portraits",
+   "file": "portraits/pmx9gl2oshbu8",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#ebaf80"
+  },
+  {
+   "id": "pmx9gl2q8y1xx",
+   "section": "portraits",
+   "file": "portraits/pmx9gl2q8y1xx",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#dca59a"
+  },
+  {
+   "id": "pmx9gl2rtgh2p",
+   "section": "portraits",
+   "file": "portraits/pmx9gl2rtgh2p",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#3e2b08"
+  },
+  {
+   "id": "pmx9gl2tgnvhc",
+   "section": "portraits",
+   "file": "portraits/pmx9gl2tgnvhc",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#c7747e"
+  },
+  {
+   "id": "pmx9gl2vn8fwo",
+   "section": "portraits",
+   "file": "portraits/pmx9gl2vn8fwo",
+   "w": 1920,
+   "h": 2886,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#efb0b9"
+  },
+  {
+   "id": "pmx9gl4l2esto",
+   "section": "portraits",
+   "file": "portraits/pmx9gl4l2esto",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#d2a39b"
+  },
+  {
+   "id": "pmx9gl4nf4z1u",
+   "section": "portraits",
+   "file": "portraits/pmx9gl4nf4z1u",
+   "w": 1920,
+   "h": 2886,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#d0ccc9"
+  },
+  {
+   "id": "pmx9gl4pn78sr",
+   "section": "portraits",
+   "file": "portraits/pmx9gl4pn78sr",
+   "w": 1200,
+   "h": 1127,
+   "widths": [
+    800,
+    1200
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#eef1fe"
+  },
+  {
+   "id": "pmx9gl4qwpbv0",
+   "section": "portraits",
+   "file": "portraits/pmx9gl4qwpbv0",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#de89a5"
+  },
+  {
+   "id": "pmx9gl4sc4q28",
+   "section": "portraits",
+   "file": "portraits/pmx9gl4sc4q28",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#e8e2d3"
+  },
+  {
+   "id": "pmx9gl4ttaqce",
+   "section": "portraits",
+   "file": "portraits/pmx9gl4ttaqce",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#7f7c73"
+  },
+  {
+   "id": "pmx9gl4vp5366",
+   "section": "portraits",
+   "file": "portraits/pmx9gl4vp5366",
+   "w": 1920,
+   "h": 2886,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#f8f9fb"
+  },
+  {
+   "id": "pmx9gl4xpmai3",
+   "section": "portraits",
+   "file": "portraits/pmx9gl4xpmai3",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#feffff"
+  },
+  {
+   "id": "pmx9gl4yx658i",
+   "section": "portraits",
+   "file": "portraits/pmx9gl4yx658i",
+   "w": 1920,
+   "h": 1277,
+   "widths": [
+    800,
+    1600,
+    1920
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#d9d9d9"
   },
   {
    "id": "pmx7z97vemzmb",
@@ -487,18 +756,6 @@
    "color": "#9f8cb2"
   },
   {
-   "id": "r05",
-   "section": "commercial",
-   "file": "realestate/r05",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "بابان خشبيان متقابلان بنقش متعرّج",
-   "home": true,
-   "feature": false,
-   "color": "#977b58"
-  },
-  {
    "id": "w04",
    "section": "events",
    "file": "wedding/w04",
@@ -564,30 +821,6 @@
    "color": "#bda595"
   },
   {
-   "id": "r10",
-   "section": "commercial",
-   "file": "realestate/r10",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "غرفة نوم فارغة بإضاءة سقف ناعمة ونافذة طولية",
-   "home": false,
-   "feature": false,
-   "color": "#939397"
-  },
-  {
-   "id": "e07",
-   "section": "commercial",
-   "file": "events/e07",
-   "w": 6048,
-   "h": 4024,
-   "title": "",
-   "alt": "مصافحة بين رجلين أمام شعار الفعالية",
-   "home": true,
-   "feature": false,
-   "color": "#d5c2c8"
-  },
-  {
    "id": "p05",
    "section": "events",
    "file": "portrait/p05",
@@ -610,18 +843,6 @@
    "home": true,
    "feature": false,
    "color": "#8a8c7b"
-  },
-  {
-   "id": "r03",
-   "section": "commercial",
-   "file": "realestate/r03",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "غرفة واسعة بنوافذ كبيرة وإضاءة مخفية",
-   "home": true,
-   "feature": true,
-   "color": "#9a9b9b"
   },
   {
    "id": "e11",
@@ -672,18 +893,6 @@
    "color": "#a3876e"
   },
   {
-   "id": "r04",
-   "section": "commercial",
-   "file": "realestate/r04",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "باب خشبي بنقش متعرّج يفتح على غرفة مضيئة",
-   "home": false,
-   "feature": false,
-   "color": "#a68c7e"
-  },
-  {
    "id": "w15",
    "section": "events",
    "file": "wedding/w15",
@@ -694,18 +903,6 @@
    "home": false,
    "feature": false,
    "color": "#9a8372"
-  },
-  {
-   "id": "e04",
-   "section": "commercial",
-   "file": "events/e04",
-   "w": 6048,
-   "h": 4024,
-   "title": "",
-   "alt": "صورة جماعية خلف طاولة توقيع مذكرة تفاهم",
-   "home": false,
-   "feature": false,
-   "color": "#b6a49a"
   },
   {
    "id": "w09",
@@ -749,18 +946,6 @@
    "color": "#a47a5f"
   },
   {
-   "id": "e12",
-   "section": "commercial",
-   "file": "events/e12",
-   "w": 6048,
-   "h": 4024,
-   "title": "",
-   "alt": "حضور يتبادلون الحديث في المعرض",
-   "home": false,
-   "feature": false,
-   "color": "#76737b"
-  },
-  {
    "id": "p11",
    "section": "events",
    "file": "portrait/p11",
@@ -798,7 +983,7 @@
   },
   {
    "id": "e03",
-   "section": "events",
+   "section": "commercial",
    "file": "events/e03",
    "w": 6048,
    "h": 4024,
@@ -831,18 +1016,6 @@
    "home": false,
    "feature": false,
    "color": "#85807b"
-  },
-  {
-   "id": "p08",
-   "section": "commercial",
-   "file": "portrait/p08",
-   "w": 4024,
-   "h": 6048,
-   "title": "",
-   "alt": "عارض بمعطف أبيض في لقطة تحريرية",
-   "home": false,
-   "feature": false,
-   "color": "#9793a3"
   },
   {
    "id": "r07",
@@ -881,18 +1054,6 @@
    "color": "#7b6759"
   },
   {
-   "id": "e09",
-   "section": "commercial",
-   "file": "events/e09",
-   "w": 6048,
-   "h": 4024,
-   "title": "",
-   "alt": "رجل يقرأ ملفًا أمام شاشة مؤتمر ليب",
-   "home": false,
-   "feature": false,
-   "color": "#6c6f73"
-  },
-  {
    "id": "r08",
    "section": "commercial",
    "file": "realestate/r08",
@@ -915,18 +1076,6 @@
    "home": false,
    "feature": false,
    "color": "#af9a98"
-  },
-  {
-   "id": "e13",
-   "section": "commercial",
-   "file": "events/e13",
-   "w": 6048,
-   "h": 4032,
-   "title": "",
-   "alt": "صورة جماعية في حفل توقيع شراكة",
-   "home": false,
-   "feature": false,
-   "color": "#cbc2bd"
   },
   {
    "id": "pmwkmgmnepmu4",
@@ -1160,7 +1309,7 @@
   "home": "pmx2bypw924w3",
   "contact": "pmwkmm1c4z69d",
   "events": "w16",
-  "portraits": "pmx7z97vemzmb",
+  "portraits": "pmx9gl2c0z0pg",
   "commercial": "r01"
  }
 }

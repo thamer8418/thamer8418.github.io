@@ -170,7 +170,7 @@
   },
   {
    "id": "pmx9gl2c0z0pg",
-   "section": "portraits",
+   "section": "events",
    "file": "portraits/pmx9gl2c0z0pg",
    "w": 3840,
    "h": 2988,
@@ -313,7 +313,7 @@
   },
   {
    "id": "pmx9gl2vn8fwo",
-   "section": "portraits",
+   "section": "events",
    "file": "portraits/pmx9gl2vn8fwo",
    "w": 1920,
    "h": 2886,
@@ -1273,7 +1273,7 @@
   "home": "pmx2bypw924w3",
   "contact": "pmwkmm1c4z69d",
   "events": "w16",
-  "portraits": "pmx9gl2c0z0pg",
+  "portraits": "pmx7z97vemzmb",
   "commercial": "r01"
  }
 }

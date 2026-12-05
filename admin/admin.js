@@ -180,6 +180,9 @@
 
         // صور المشاركة: تُصنع فقط عند تغيّر الصورة المختارة
         var T = data.texts, base = siteBase(), name = T.homeTitle || "ثامر الحربي";
+        var suffix = Object.prototype.hasOwnProperty.call(T, "shareSuffix") ? T.shareSuffix : "المصور ثامر الحربي";
+        var shareTitle = function (t) { return suffix ? t + " - " + suffix : t; };
+        data._shareTitle = shareTitle;
         data.share = data.share || {};
         var targets = [{ key: "home", photo: photoById(data.settings.heroPhoto) }, { key: "contact", photo: photoById(data.settings.contactPhoto) }];
         var imgOf = {}, dimOf = {};
@@ -203,7 +206,8 @@
         });
         return shareChain.then(function () {
           files.push({ path: "index.html", text: withShare(indexHtml, { site: name, title: T.siteTitle || name, desc: T.siteDescription || "", url: base, image: imgOf.home || "", pageTitle: T.siteTitle || name }) });
-          files.push({ path: "contact.html", text: withShare(contactHtml, { site: name, title: "للحجز والتواصل — " + name, desc: T.contactIntro || T.siteDescription || "", url: base + "contact.html", image: imgOf.contact || imgOf.home || "", pageTitle: "للحجز والتواصل — " + name }) });
+          var ct = shareTitle(Object.prototype.hasOwnProperty.call(T, "contactShareTitle") && T.contactShareTitle ? T.contactShareTitle : "للحجز والتواصل");
+          files.push({ path: "contact.html", text: withShare(contactHtml, { site: name, title: ct, desc: T.contactIntro || T.siteDescription || "", url: base + "contact.html", image: imgOf.contact || imgOf.home || "", pageTitle: ct }) });
           return [tree, sectionHtml, existing, imgOf, name, dimOf];
         });
       })
@@ -218,8 +222,8 @@
         delPaths.forEach(function (p) { if (existing[p]) entries.push({ path: p, mode: "100644", type: "blob", sha: null }); });
         data.sections.forEach(function (sec) {
           files.push({ path: sec.id + "/index.html", text: shortLinkPage(sectionHtml, {
-            site: name, title: sec.title + " — " + name, pageTitle: sec.title + " — " + name,
-            desc: sec.description || data.texts.siteDescription || "", url: base + sec.id + "/",
+            site: name, title: data._shareTitle(sec.title), pageTitle: data._shareTitle(sec.title),
+            desc: sec.shareDescription || sec.description || data.texts.siteDescription || "", url: base + sec.id + "/",
             image: imgOf[sec.id] || imgOf.home || "",
             iw: (dimOf[sec.id] || [])[0], ih: (dimOf[sec.id] || [])[1]
           }) });
@@ -470,6 +474,7 @@
         photosIn(s.id).map(function (p, k) { return '<option value="' + esc(p.id) + '"' + (p.id === s.cover ? " selected" : "") + ">" + ar(k + 1) + " — " + esc(p.title || "بدون عنوان") + "</option>"; }).join("") +
         "</select></label></div>" +
         '<label class="field">السطر (يظهر تحت اسم القسم في الرئيسية وعلى غلاف القسم)<textarea data-s="description" rows="2">' + esc(s.description) + "</textarea></label>" +
+        '<label class="field">وصف المشاركة (يظهر تحت اسم القسم عند إرسال الرابط في واتساب)<textarea data-s="shareDescription" rows="2" placeholder="' + esc(s.description || "") + '">' + esc(s.shareDescription || "") + "</textarea></label>" +
         '<div class="field photo-pick">صورة المشاركة في واتساب (تصميمك الجاهز، اختياري)' +
         '<div class="pick-row">' + (s.shareImage ? '<img alt="" src="' + esc(shareUploads[s.id] ? shareUploads[s.id].url : "../" + s.shareImage) + '">' : '<span class="muted small">بدون: تُصنع تلقائيًا من صورة الغلاف</span>') +
         '<label class="btn small" style="cursor:pointer;flex:none">' + (s.shareImage ? "تغيير" : "رفع تصميم") + '<input type="file" accept="image/*" hidden data-share-upload></label>' +
@@ -497,40 +502,77 @@
   // كل ما يظهر في الموقع من نصوص وصور، مجمّعًا حسب الصفحة
   var CONTENT = [
     { title: "الرئيسية", items: [
-      ["text", "homeTitle", "الاسم"],
-      ["text", "portalsEyebrow", "المسمّى بجانب الاسم"],
-      ["text", "portalGo", "كلمة الدخول تحت كل خيار"],
+      ["text", "homeTitle", "الاسم", "ثامر الحربي"],
+      ["text", "portalsEyebrow", "المسمّى تحت الاسم", "مصوّر فوتوغرافي"],
+      ["text", "portalGo", "كلمة الدخول تحت كل خيار", "ادخل"],
+      ["text", "homeFootBook", "رابط أسفل الرئيسية", "للحجز والتواصل"],
       ["photo", "heroPhoto", "صورة المشاركة عند إرسال رابط الموقع (لا تظهر في الصفحة)"]
-    ], hint: "الرئيسية: شعارك في المنتصف وتحته الخيارات الثلاثة (البورتريه · المناسبات · التجاري). أسماء الخيارات وسطورها وترتيبها من تبويب «الأقسام»." },
+    ], hint: "أسماء الخيارات الثلاثة وسطورها وترتيبها من تبويب «الأقسام»." },
+    { title: "القائمة العلوية والتذييل (كل الصفحات)", items: [
+      ["text", "navWorks", "رابط «الأعمال»", "الأعمال"],
+      ["text", "navBook", "رابط «للحجز»", "للحجز"],
+      ["text", "themeLight", "زر الوضع الفاتح", "فاتح"],
+      ["text", "themeDark", "زر الوضع الداكن", "داكن"],
+      ["text", "loaderName", "الاسم في شاشة الافتتاح", "ثامر الحربي"],
+      ["text", "footerCtaLead", "السطر الصغير قبل الدعوة الكبيرة", "لديك مناسبة قادمة؟"],
+      ["text", "footerCtaTitle", "الدعوة الكبيرة (رابط للحجز)", "لنحكِ قصّتك"],
+      ["text", "footerName", "الاسم بجانب ©", "ثامر الحربي"],
+      ["text", "footerTagline", "عبارة التذييل", "يوم الفرح يستاهل توثيقه بكل احترافية"]
+    ] },
     { title: "صفحات الأقسام", items: [
-      ["text", "scrollHint", "عبارة «مرّر للاستكشاف» على غلاف القسم"]
+      ["text", "sectionIndexLabel", "كلمة «قسم» أعلى الغلاف", "قسم"],
+      ["text", "scrollHint", "عبارة «مرّر للاستكشاف» على الغلاف", "مرّر للاستكشاف"]
+    ] },
+    { title: "شاشة كلمة المرور", items: [
+      ["text", "gateEyebrow", "السطر الصغير أعلى الشاشة", "قسم خاص"],
+      ["area", "gateText", "النص للزائر", "هذا القسم خاص بأصحابه. أدخل كلمة المرور التي وصلتك للدخول."],
+      ["text", "gatePlaceholder", "داخل خانة كلمة المرور", "كلمة المرور"],
+      ["text", "gateButton", "زر الدخول", "دخول"],
+      ["text", "gateHome", "رابط الرجوع للرئيسية", "→ الرئيسية"],
+      ["text", "gateEmpty", "رسالة عند ترك الخانة فارغة", "الرجاء إدخال كلمة المرور."],
+      ["text", "gateWrong", "رسالة كلمة المرور الخاطئة", "كلمة المرور غير صحيحة، حاول مرة أخرى."],
+      ["text", "siteGateEyebrow", "قفل الموقع كاملًا: السطر الصغير", "معرض خاص"],
+      ["area", "siteGateText", "قفل الموقع كاملًا: النص", "هذا المعرض خاص. أدخل كلمة المرور التي وصلتك."]
     ] },
     { title: "صفحة للحجز والتواصل", items: [
-      ["text", "contactEyebrow", "سطر صغير أعلى الصفحة"],
-      ["text", "contactTitle", "العنوان الكبير"],
-      ["area", "contactIntro", "النبذة"],
-      ["text", "whatsappCta", "عنوان بطاقة واتساب"],
-      ["text", "emailCta", "عنوان بطاقة البريد"],
-      ["text", "responseNote", "ملاحظة قصيرة تحت النبذة (اختياري، مثل: أرد خلال يوم)"],
-      ["text", "bookTitle", "عنوان نموذج الحجز"],
-      ["area", "bookIntro", "سطر تحت عنوان النموذج (اختياري)"],
-      ["area", "bookCities", "خيارات «المدينة» (افصل بينها بفاصلة ،)"],
-      ["area", "bookDurations", "خيارات «المدة» (افصل بينها بفاصلة ،)"],
-      ["text", "bookSubmit", "زر إرسال الطلب"],
+      ["text", "contactEyebrow", "سطر صغير أعلى الصفحة", "للحجز والتواصل"],
+      ["text", "contactTitle", "العنوان الكبير", "لنصنع صورًا تبقى"],
+      ["area", "contactIntro", "النبذة", ""],
+      ["text", "responseNote", "ملاحظة قصيرة تحت النبذة (مثل: أرد خلال يوم)", ""],
+      ["text", "whatsappCta", "عنوان بطاقة واتساب", "واتساب"],
+      ["text", "emailCta", "عنوان بطاقة البريد", "البريد الإلكتروني"],
       ["photo", "contactPhoto", "صورة المشاركة عند إرسال رابط صفحة التواصل (لا تظهر في الصفحة)"]
     ] },
-    { title: "أسفل كل الصفحات", items: [
-      ["text", "footerCtaLead", "السطر الصغير قبل الدعوة"],
-      ["text", "footerCtaTitle", "الدعوة الكبيرة (رابط للحجز)"],
-      ["text", "footerTagline", "عبارة التذييل"]
-    ] },
-    { title: "شاشة كلمة المرور للأقسام", items: [
-      ["area", "gateText", "النص الذي يظهر للزائر"]
+    { title: "نموذج الحجز", items: [
+      ["text", "bookTitle", "عنوان النموذج", "احجز موعدك"],
+      ["area", "bookIntro", "سطر تحت العنوان", "اختر التفاصيل، ويصلني طلبك جاهزًا على واتساب."],
+      ["text", "lblType", "عنوان خانة نوع التصوير", "نوع التصوير"],
+      ["text", "phType", "داخل قائمة نوع التصوير", "اختر نوع التصوير"],
+      ["text", "otherType", "الخيار الأخير في نوع التصوير (امسحه لإخفائه)", "أخرى"],
+      ["text", "lblCity", "عنوان خانة المدينة", "المدينة"],
+      ["text", "phCity", "داخل قائمة المدينة", "اختر المدينة"],
+      ["area", "bookCities", "خيارات «المدينة» (افصل بينها بفاصلة ،)", "الرياض، جدة، الدمام، مكة المكرمة، المدينة المنورة، أخرى"],
+      ["text", "lblDuration", "عنوان خانة المدة", "المدة"],
+      ["text", "phDuration", "داخل قائمة المدة", "اختر المدة"],
+      ["area", "bookDurations", "خيارات «المدة» (افصل بينها بفاصلة ،)", "ساعة، ساعتان، نصف يوم، يوم كامل، غير متأكد"],
+      ["text", "lblDate", "عنوان خانة التاريخ", "التاريخ"],
+      ["text", "lblName", "عنوان خانة الاسم", "الاسم"],
+      ["text", "phName", "داخل خانة الاسم", "الاسم"],
+      ["text", "lblNotes", "عنوان خانة التفاصيل", "تفاصيل إضافية"],
+      ["text", "lblOptional", "كلمة «(اختياري)»", "(اختياري)"],
+      ["text", "phNotes", "داخل خانة التفاصيل", "مثل: المكان، عدد الأشخاص، الوقت المفضّل"],
+      ["text", "bookSubmit", "زر الإرسال", "أرسل طلب الحجز عبر واتساب"],
+      ["text", "bookMailLink", "رابط الإرسال بالبريد", "أو أرسله بالبريد"],
+      ["text", "bookMissing", "رسالة الحقول الناقصة", "فضلًا اختر:"],
+      ["area", "waGreeting", "أول سطر في رسالة واتساب", "السلام عليكم ثامر، أرغب بحجز تصوير:"],
+      ["text", "mailSubject", "عنوان رسالة البريد", "طلب حجز تصوير"]
     ] },
     { title: "عند المشاركة ومحركات البحث", items: [
-      ["text", "siteTitle", "عنوان الموقع"],
-      ["area", "siteDescription", "وصف الموقع (يظهر تحت الرابط عند المشاركة)"]
-    ], hint: "صورة المشاركة لكل صفحة تُصنع تلقائيًا عند الحفظ: الرئيسية من صورة الواجهة، وكل قسم من صورة غلافه، وصفحة التواصل من صورتها." }
+      ["text", "siteTitle", "عنوان رابط الموقع", "ثامر الحربي — مصوّر فوتوغرافي"],
+      ["area", "siteDescription", "وصف رابط الموقع (تحت العنوان في واتساب)", ""],
+      ["text", "shareSuffix", "يُضاف بعد اسم القسم عند المشاركة (المناسبات - …)", "المصور ثامر الحربي"],
+      ["text", "contactShareTitle", "عنوان رابط صفحة التواصل (قبل الإضافة)", "للحجز والتواصل"]
+    ], hint: "وصف المشاركة لكل قسم وصورته من تبويب «الأقسام». يظهر التغيير عند المشاركة بعد «حفظ ونشر»." }
   ];
   var CONTACT_FIELDS = [
     ["email", "البريد الإلكتروني", "ltr"],
@@ -552,13 +594,13 @@
       }).join("") + "</select></div></div>";
   }
   function viewTexts() {
-    var html = '<p class="notice">كل نص وكل صورة في الموقع من هنا. صور المعرض نفسها وعناوينها في تبويب «الصور»، وأسماء الأقسام وأغلفتها في «الأقسام».</p><div class="cards">';
+    var html = '<p class="notice"><b>امسح أي نص لإخفائه من الموقع.</b> كل نص وكل صورة في الموقع من هنا. صور المعرض نفسها وعناوينها في تبويب «الصور»، وأسماء الأقسام وأغلفتها في «الأقسام».</p><div class="cards">';
     CONTENT.forEach(function (g) {
       html += '<div class="card"><h3>' + g.title + "</h3>";
       if (g.hint) html += '<p class="hint">' + g.hint + "</p>";
       g.items.forEach(function (f) {
         if (f[0] === "photo") { html += photoPicker(f[1], f[2]); return; }
-        var v = data.texts[f[1]] || "";
+        var v = Object.prototype.hasOwnProperty.call(data.texts, f[1]) ? (data.texts[f[1]] || "") : (f[3] || "");
         html += '<label class="field">' + f[2] + (f[0] === "area"
           ? '<textarea data-t="' + f[1] + '" rows="3">' + esc(v) + "</textarea>"
           : '<input data-t="' + f[1] + '" value="' + esc(v) + '">') + "</label>";
@@ -692,7 +734,7 @@
       p[t.getAttribute("data-f")] = t.value; changed(); return;
     }
     var sc = t.closest("[data-sid]");
-    if (sc && t.matches("[data-s=title], [data-s=description]")) {
+    if (sc && t.matches("[data-s=title], [data-s=description], [data-s=shareDescription]")) {
       sectionById(sc.getAttribute("data-sid"))[t.getAttribute("data-s")] = t.value;
       if (t.getAttribute("data-s") === "title") $("h3", sc).textContent = t.value || "قسم بدون اسم";
       changed(); return;

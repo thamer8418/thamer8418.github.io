@@ -2,20 +2,20 @@
 <html lang="ar" dir="rtl" data-theme="dark">
 <head>
   <meta charset="utf-8">
-  <title>للحجز والتواصل — ثامر الحربي</title>
+  <title>للحجز والتواصل - المصور ثامر الحربي</title>
   <meta name="description" content="أخبرني عن مناسبتك وتاريخها، وأعود إليك بالتفاصيل والتوفّر في أقرب وقت">
   <!--share-->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="ar_SA">
   <meta property="og:site_name" content="ثامر الحربي">
-  <meta property="og:title" content="للحجز والتواصل — ثامر الحربي">
+  <meta property="og:title" content="للحجز والتواصل - المصور ثامر الحربي">
   <meta property="og:description" content="أخبرني عن مناسبتك وتاريخها، وأعود إليك بالتفاصيل والتوفّر في أقرب وقت">
   <meta property="og:url" content="https://thamerphotos.github.io/contact.html">
   <meta property="og:image" content="https://thamerphotos.github.io/assets/share/contact.jpg?v=pmwkmm1c4z69d">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="للحجز والتواصل — ثامر الحربي">
+  <meta name="twitter:title" content="للحجز والتواصل - المصور ثامر الحربي">
   <meta name="twitter:description" content="أخبرني عن مناسبتك وتاريخها، وأعود إليك بالتفاصيل والتوفّر في أقرب وقت">
   <meta name="twitter:image" content="https://thamerphotos.github.io/assets/share/contact.jpg?v=pmwkmm1c4z69d">
   <!--/share-->
@@ -53,15 +53,15 @@
   <div class="loader" aria-hidden="true">
     <div class="loader-inner">
       <span class="logo-mark"></span>
-      <div class="loader-line"><span>ثامر الحربي</span><span class="loader-bar"><i></i></span><span class="loader-count">٠</span></div>
+      <div class="loader-line"><span data-text="loaderName">ثامر الحربي</span><span class="loader-bar"><i></i></span><span class="loader-count">٠</span></div>
     </div>
   </div>
   <div class="curtain" aria-hidden="true"><span class="logo-mark"></span></div>
   <a class="skip-link" href="#main">تخطَّ إلى المحتوى</a>
   <header class="site-header">
     <nav class="nav" aria-label="القائمة الرئيسية">
-      <a href="index.html">الأعمال</a>
-      <a href="contact.html" aria-current="page">للحجز</a>
+      <a href="index.html" data-text="navWorks">الأعمال</a>
+      <a href="contact.html" aria-current="page" data-text="navBook">للحجز</a>
     </nav>
     <a class="brand" href="index.html" aria-label="ثامر الحربي — الرئيسية"><span class="logo-mark"></span></a>
     <div class="header-end">
@@ -89,17 +89,17 @@
           <h2 data-text="bookTitle">احجز موعدك</h2>
           <p class="cx-book-intro" data-text="bookIntro"></p>
           <div class="cx-fields">
-            <label class="cx-field"><span>نوع التصوير</span><select name="type" required data-opt-types></select></label>
-            <label class="cx-field"><span>المدينة</span><select name="city" required data-opt-cities></select></label>
-            <label class="cx-field"><span>المدة</span><select name="duration" required data-opt-durations></select></label>
-            <label class="cx-field"><span>التاريخ</span><input name="date" type="date"></label>
-            <label class="cx-field full"><span>الاسم</span><input name="name" required autocomplete="name" placeholder="الاسم"></label>
-            <label class="cx-field full"><span>تفاصيل إضافية <em>(اختياري)</em></span><textarea name="notes" rows="3" placeholder="مثل: المكان، عدد الأشخاص، الوقت المفضّل"></textarea></label>
+            <label class="cx-field"><span data-text="lblType">نوع التصوير</span><select name="type" required data-opt-types></select></label>
+            <label class="cx-field"><span data-text="lblCity">المدينة</span><select name="city" required data-opt-cities></select></label>
+            <label class="cx-field"><span data-text="lblDuration">المدة</span><select name="duration" required data-opt-durations></select></label>
+            <label class="cx-field"><span data-text="lblDate">التاريخ</span><input name="date" type="date"></label>
+            <label class="cx-field full"><span data-text="lblName">الاسم</span><input name="name" required autocomplete="name" placeholder="الاسم" data-ph="phName"></label>
+            <label class="cx-field full"><span><span data-text="lblNotes">تفاصيل إضافية</span> <em data-text="lblOptional">(اختياري)</em></span><textarea name="notes" rows="3" data-ph="phNotes" placeholder="مثل: المكان، عدد الأشخاص، الوقت المفضّل"></textarea></label>
           </div>
           <p class="cx-error" data-book-error role="alert"></p>
           <div class="cx-book-actions">
             <button class="cx-btn" type="submit" data-book-wa></button>
-            <a class="cx-mail" data-book-mail href="#">أو أرسله بالبريد</a>
+            <a class="cx-mail" data-book-mail href="#" data-text="bookMailLink">أو أرسله بالبريد</a>
           </div>
         </form>
 
@@ -108,15 +108,15 @@
   </main>
 
   <footer class="site-footer">
-    <span>© <span data-year>٢٠٢٦</span> ثامر الحربي</span>
+    <span>© <span data-year>٢٠٢٦</span> <span data-text="footerName">ثامر الحربي</span></span>
     <span class="tagline" data-text="footerTagline">يوم الفرح يستاهل توثيقه بكل احترافية</span>
     <nav class="end" aria-label="روابط التذييل">
-      <a href="index.html">الأعمال</a>
-      <a href="contact.html">للحجز</a>
+      <a href="index.html" data-text="navWorks">الأعمال</a>
+      <a href="contact.html" data-text="navBook">للحجز</a>
     </nav>
   </footer>
   <script src="assets/js/motion.js?v=202611272332"></script>
-  <script src="assets/js/site.js?v=202612040300"></script>
-  <script src="assets/js/pages.js?v=202612040130"></script>
+  <script src="assets/js/site.js?v=202612051700"></script>
+  <script src="assets/js/pages.js?v=202612051700"></script>
 </body>
 </html>

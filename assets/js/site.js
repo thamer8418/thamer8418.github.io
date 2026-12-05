@@ -41,7 +41,7 @@
     document.querySelectorAll("[data-theme-toggle]").forEach(function (btn) {
       btn.setAttribute("aria-label", next === "light" ? "التبديل إلى الوضع الفاتح" : "التبديل إلى الوضع الداكن");
       var l = btn.querySelector(".label");
-      if (l) l.textContent = next === "light" ? "فاتح" : "داكن";
+      if (l) l.textContent = next === "light" ? t("themeLight", "فاتح") : t("themeDark", "داكن");
     });
     var meta = document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute("content", currentTheme() === "dark" ? "#121211" : "#f3efe7");
@@ -124,16 +124,19 @@
       gate.className = "gate";
       gate.setAttribute("aria-labelledby", "gate-title");
       gate.innerHTML =
-        (opts.homeLink ? '<a class="gate-home" href="index.html">→ الرئيسية</a>' : "") +
+        (opts.homeLink ? '<a class="gate-home" href="index.html"></a>' : "") +
         '<button class="theme-toggle" type="button" data-theme-toggle><span class="dot" aria-hidden="true"></span><span class="label"></span></button>' +
         '<span class="logo-mark" role="img" aria-label="شعار ثامر الحربي"></span>' +
         '<p class="eyebrow"></p><h1 id="gate-title"></h1><p class="gate-text"></p>' +
         '<form class="gate-form" novalidate>' +
         '<label class="sr-only" for="gate-password">كلمة المرور</label>' +
-        '<input class="gate-input" id="gate-password" type="password" placeholder="كلمة المرور" autocomplete="current-password" required>' +
-        '<button class="btn" type="submit">دخول</button>' +
+        '<input class="gate-input" id="gate-password" type="password" autocomplete="current-password" required>' +
+        '<button class="btn" type="submit"></button>' +
         '<p class="gate-error" role="alert" aria-live="assertive"></p></form>';
       gate.querySelector(".eyebrow").textContent = opts.eyebrow || "محتوى خاص";
+      gate.querySelector(".gate-input").placeholder = t("gatePlaceholder", "كلمة المرور");
+      gate.querySelector("button[type=submit]").textContent = t("gateButton", "دخول");
+      var gh = gate.querySelector(".gate-home"); if (gh) gh.textContent = t("gateHome", "→ الرئيسية");
       gate.querySelector("h1").textContent = opts.title || "ثامر الحربي";
       gate.querySelector(".gate-text").textContent = opts.text || "هذا المحتوى خاص. أدخل كلمة المرور التي وصلتك.";
       document.body.appendChild(gate);
@@ -145,7 +148,7 @@
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        if (!input.value) { err.textContent = "الرجاء إدخال كلمة المرور."; return; }
+        if (!input.value) { err.textContent = t("gateEmpty", "الرجاء إدخال كلمة المرور."); return; }
         btn.disabled = true;
         sha256(input.value).then(function (h) {
           btn.disabled = false;
@@ -156,7 +159,7 @@
             scrollTo(0, 0);
             resolve();
           } else {
-            err.textContent = "كلمة المرور غير صحيحة، حاول مرة أخرى.";
+            err.textContent = t("gateWrong", "كلمة المرور غير صحيحة، حاول مرة أخرى.");
             input.select();
             gate.classList.remove("shake"); void gate.offsetWidth; gate.classList.add("shake");
           }
@@ -180,8 +183,8 @@
     var def = data.settings.defaultTheme || "dark";
     set("local", DEFAULT_THEME_KEY, def);
     if (!get("local", THEME_KEY)) {
-      var t = def === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : def;
-      if (t !== currentTheme()) setTheme(t, false);
+      var th = def === "system" ? (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark") : def;
+      if (th !== currentTheme()) setTheme(th, false);
     }
 
     // المظهر: خط الاسم + الشعار
@@ -203,8 +206,8 @@
     if (data.settings.passwordProtection) {
       return requirePassword({
         key: "ta-unlock-site", hash: data.settings.passwordHash, remember: data.settings.rememberUnlock,
-        eyebrow: "معرض خاص", title: data.texts.homeTitle || "ثامر الحربي",
-        text: "هذا المعرض خاص. أدخل كلمة المرور التي وصلتك."
+        eyebrow: t("siteGateEyebrow", "معرض خاص"), title: data.texts.homeTitle || "ثامر الحربي",
+        text: t("siteGateText", "هذا المعرض خاص. أدخل كلمة المرور التي وصلتك.")
       }).then(function () { return data; });
     }
     return data;
@@ -216,11 +219,23 @@
     if (m) m.innerHTML = '<p class="empty-note">تعذّر تحميل المحتوى. حاول تحديث الصفحة.</p>';
   });
 
+  // أي نص في الموقع: القيمة من لوحة التحكم إن وُجدت، والنص الفارغ يُخفي العنصر
+  var TEXTS = {};
+  function t(key, def) { return Object.prototype.hasOwnProperty.call(TEXTS, key) && TEXTS[key] != null ? String(TEXTS[key]) : def; }
   function fillTexts(data) {
+    TEXTS = data.texts || {};
     document.querySelectorAll("[data-text]").forEach(function (el) {
-      var v = data.texts[el.getAttribute("data-text")];
-      if (v) el.textContent = v;
+      var k = el.getAttribute("data-text");
+      if (!Object.prototype.hasOwnProperty.call(TEXTS, k)) return;
+      var v = String(TEXTS[k] == null ? "" : TEXTS[k]);
+      if (v.trim() === "") { el.hidden = true; el.setAttribute("aria-hidden", "true"); }
+      else { el.textContent = v; el.hidden = false; }
     });
+    document.querySelectorAll("[data-ph]").forEach(function (el) {
+      var k = el.getAttribute("data-ph");
+      if (Object.prototype.hasOwnProperty.call(TEXTS, k)) el.placeholder = TEXTS[k] || "";
+    });
+    paintToggles();
   }
 
   /* ── الكشيدة (التطويل) في العناوين ────────────────────────────────────
@@ -260,6 +275,6 @@
 
   window.Site = {
     ready: ready, loaded: dataPromise, show: show, kashida: kashida, applyKashida: applyKashida, requirePassword: requirePassword, sha256: sha256,
-    sources: sources, ar: ar, pad: pad, photoWord: photoWord
+    sources: sources, ar: ar, pad: pad, photoWord: photoWord, t: t
   };
 })();

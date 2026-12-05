@@ -76,11 +76,11 @@
       li.innerHTML = '<a class="choice"><span class="choice-num"></span><span class="choice-title"></span><span class="choice-line"></span><span class="choice-go"><span></span> <span aria-hidden="true">←</span></span></a>';
       var a = li.querySelector("a");
       a.href = encodeURIComponent(s.id) + "/";
-      a.setAttribute("data-cursor", data.texts.portalGo || "ادخل");
+      a.setAttribute("data-cursor", Site.t("portalGo", "ادخل"));
       text(a.querySelector(".choice-num"), Site.pad(i + 1));
       var t = a.querySelector(".choice-title"); t.textContent = Site.kashida(s.title); t.setAttribute("aria-label", s.title);
       text(a.querySelector(".choice-line"), s.description);
-      text(a.querySelector(".choice-go span"), data.texts.portalGo || "ادخل");
+      text(a.querySelector(".choice-go span"), Site.t("portalGo", "ادخل"));
       list.appendChild(li);
     });
     Site.show();
@@ -103,12 +103,12 @@
       $("main").innerHTML = '<p class="empty-note" style="padding-top:30vh">هذا القسم غير موجود. <a href="index.html" style="text-decoration:underline">العودة للرئيسية</a></p>';
       Site.show(); return;
     }
-    document.title = s.title + " — " + (data.texts.homeTitle || "ثامر الحربي");
+    var sfx = Site.t("shareSuffix", "المصور ثامر الحربي"); document.title = sfx ? s.title + " - " + sfx : s.title;
     var gate = s.locked
       ? Site.requirePassword({
           key: "ta-unlock-sec-" + s.id, hash: s.passwordHash, remember: data.settings.rememberUnlock,
-          eyebrow: "قسم خاص", title: s.title, homeLink: true,
-          text: data.texts.gateText || "هذا القسم خاص بأصحابه. أدخل كلمة المرور التي وصلتك للدخول."
+          eyebrow: Site.t("gateEyebrow", "قسم خاص"), title: s.title, homeLink: true,
+          text: Site.t("gateText", "هذا القسم خاص بأصحابه. أدخل كلمة المرور التي وصلتك للدخول.")
         })
       : Promise.resolve();
 
@@ -149,9 +149,9 @@
 
     // نموذج الحجز بالقوائم المنسدلة
     var form = $("[data-book]");
-    fill(form.type, data.sections.map(function (x) { return x.title; }).concat(["أخرى"]), "اختر نوع التصوير");
-    fill(form.city, list(T.bookCities, "الرياض، جدة، الدمام، مكة المكرمة، المدينة المنورة، أخرى"), "اختر المدينة");
-    fill(form.duration, list(T.bookDurations, "ساعة، ساعتان، نصف يوم، يوم كامل، غير متأكد"), "اختر المدة");
+    fill(form.type, data.sections.map(function (x) { return x.title; }).concat(Site.t("otherType", "أخرى") ? [Site.t("otherType", "أخرى")] : []), Site.t("phType", "اختر نوع التصوير"));
+    fill(form.city, list(Site.t("bookCities", "الرياض، جدة، الدمام، مكة المكرمة، المدينة المنورة، أخرى"), ""), Site.t("phCity", "اختر المدينة"));
+    fill(form.duration, list(Site.t("bookDurations", "ساعة، ساعتان، نصف يوم، يوم كامل، غير متأكد"), ""), Site.t("phDuration", "اختر المدة"));
     // اختيار نوع التصوير تلقائيًا إن جاء الزائر من قسم (?type=events)
     var pre = new URLSearchParams(location.search).get("type");
     var preSec = data.sections.filter(function (x) { return x.id === pre; })[0];
@@ -159,30 +159,31 @@
     form.date.min = new Date().toISOString().slice(0, 10);
     text($("[data-book-wa]"), "");
     $("[data-book-wa]").innerHTML = ICON.whatsapp + "<span></span>";
-    text($("[data-book-wa] span"), T.bookSubmit || "أرسل طلب الحجز عبر واتساب");
+    text($("[data-book-wa] span"), Site.t("bookSubmit", "أرسل طلب الحجز عبر واتساب"));
     if (!wa) $("[data-book-wa]").hidden = true;
 
     function message() {
-      var f = form, lines = ["السلام عليكم ثامر، أرغب بحجز تصوير:", "",
-        "• نوع التصوير: " + f.type.value,
-        "• المدينة: " + f.city.value,
-        "• المدة: " + f.duration.value];
-      if (f.date.value) lines.push("• التاريخ: " + f.date.value);
-      lines.push("• الاسم: " + f.name.value.trim());
+      var f = form, L = function (k, d) { return Site.t(k, d); };
+      var lines = [L("waGreeting", "السلام عليكم ثامر، أرغب بحجز تصوير:"), "",
+        "• " + L("lblType", "نوع التصوير") + ": " + f.type.value,
+        "• " + L("lblCity", "المدينة") + ": " + f.city.value,
+        "• " + L("lblDuration", "المدة") + ": " + f.duration.value];
+      if (f.date.value) lines.push("• " + L("lblDate", "التاريخ") + ": " + f.date.value);
+      lines.push("• " + L("lblName", "الاسم") + ": " + f.name.value.trim());
       if (f.notes.value.trim()) lines.push("", f.notes.value.trim());
       return lines.join("\n");
     }
     function valid() {
       var err = $("[data-book-error]"), miss = [];
-      if (!form.type.value) miss.push("نوع التصوير");
-      if (!form.city.value) miss.push("المدينة");
-      if (!form.duration.value) miss.push("المدة");
-      if (!form.name.value.trim()) miss.push("الاسم");
+      if (!form.type.value) miss.push(Site.t("lblType", "نوع التصوير"));
+      if (!form.city.value) miss.push(Site.t("lblCity", "المدينة"));
+      if (!form.duration.value) miss.push(Site.t("lblDuration", "المدة"));
+      if (!form.name.value.trim()) miss.push(Site.t("lblName", "الاسم"));
       form.querySelectorAll(".cx-field").forEach(function (l) { l.classList.remove("is-missing"); });
       miss.forEach(function (m) {
         form.querySelectorAll(".cx-field > span").forEach(function (sp) { if (sp.textContent.indexOf(m) === 0) sp.parentNode.classList.add("is-missing"); });
       });
-      err.textContent = miss.length ? "فضلًا اختر: " + miss.join("، ") : "";
+      err.textContent = miss.length ? Site.t("bookMissing", "فضلًا اختر:") + " " + miss.join("، ") : "";
       return !miss.length;
     }
     form.addEventListener("submit", function (e) {
@@ -195,15 +196,15 @@
     mail.addEventListener("click", function (e) {
       e.preventDefault();
       if (!valid()) return;
-      location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent("طلب حجز تصوير — " + form.type.value) + "&body=" + encodeURIComponent(message());
+      location.href = "mailto:" + C.email + "?subject=" + encodeURIComponent(Site.t("mailSubject", "طلب حجز تصوير") + " — " + form.type.value) + "&body=" + encodeURIComponent(message());
     });
     form.addEventListener("change", function () { if ($("[data-book-error]").textContent) valid(); });
 
     // تواصل مباشر: واتساب والبريد فقط
     var cards = $("[data-cards]");
     [
-      { k: "whatsapp", lbl: T.whatsappCta || "واتساب", href: wa, val: waShow, ext: true },
-      { k: "email", lbl: T.emailCta || "البريد الإلكتروني", href: C.email ? "mailto:" + C.email : "", val: C.email }
+      { k: "whatsapp", lbl: Site.t("whatsappCta", "واتساب"), href: wa, val: waShow, ext: true },
+      { k: "email", lbl: Site.t("emailCta", "البريد الإلكتروني"), href: C.email ? "mailto:" + C.email : "", val: C.email }
     ].forEach(function (c) {
       if (!c.href) return;
       var el = document.createElement("a");

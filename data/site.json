@@ -60,17 +60,23 @@
    "locked": false,
    "passwordHash": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
    "effect": "spotlight",
-   "portalImage": ""
+   "portalImage": "",
+   "shareImage": "assets/share/portraits-custom.jpg?v=d1",
+   "shareW": 1200,
+   "shareH": 900
   },
   {
-   "id": "events",
+   "id": "wedding",
    "title": "المناسبات",
    "description": "الزواجات والمناسبات ",
    "cover": "w16",
    "locked": false,
    "passwordHash": "573490eccdc6a8a19879983c265a7ef41331157f13914a2dcd7ccb2eb8eb2528",
    "effect": "bokeh",
-   "portalImage": ""
+   "portalImage": "",
+   "shareImage": "assets/share/wedding-custom.jpg?v=d1",
+   "shareW": 1200,
+   "shareH": 900
   },
   {
    "id": "commercial",
@@ -80,13 +86,16 @@
    "locked": false,
    "passwordHash": "e59b5bbdf74688ae7ac4ad15cc621c75a8be1392962eeefdeefc24d15891387a",
    "effect": "lines",
-   "portalImage": ""
+   "portalImage": "",
+   "shareImage": "assets/share/commercial-custom.jpg?v=d1",
+   "shareW": 1200,
+   "shareH": 900
   }
  ],
  "photos": [
   {
    "id": "w01",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w01",
    "w": 3840,
    "h": 2988,
@@ -98,7 +107,7 @@
   },
   {
    "id": "p03",
-   "section": "events",
+   "section": "wedding",
    "file": "portrait/p03",
    "w": 4412,
    "h": 3412,
@@ -110,7 +119,7 @@
   },
   {
    "id": "w14",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w14",
    "w": 4024,
    "h": 6048,
@@ -362,7 +371,7 @@
   },
   {
    "id": "w16",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w16",
    "w": 6048,
    "h": 4024,
@@ -386,7 +395,7 @@
   },
   {
    "id": "pmx9gl2c0z0pg",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl2c0z0pg",
    "w": 3840,
    "h": 2988,
@@ -404,7 +413,7 @@
   },
   {
    "id": "pmx9gl2ikang8",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl2ikang8",
    "w": 1920,
    "h": 1277,
@@ -422,7 +431,7 @@
   },
   {
    "id": "pmx9gl4pn78sr",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl4pn78sr",
    "w": 1200,
    "h": 1127,
@@ -439,7 +448,7 @@
   },
   {
    "id": "pmx9gl2lto8ue",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl2lto8ue",
    "w": 1920,
    "h": 2886,
@@ -457,7 +466,7 @@
   },
   {
    "id": "pmx9gl2oshbu8",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl2oshbu8",
    "w": 1920,
    "h": 1277,
@@ -475,7 +484,7 @@
   },
   {
    "id": "pmx9gl2q8y1xx",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl2q8y1xx",
    "w": 1920,
    "h": 1277,
@@ -493,7 +502,7 @@
   },
   {
    "id": "pmx9gl2rtgh2p",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl2rtgh2p",
    "w": 1920,
    "h": 1277,
@@ -511,7 +520,7 @@
   },
   {
    "id": "pmx9gl2tgnvhc",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl2tgnvhc",
    "w": 1920,
    "h": 1277,
@@ -529,7 +538,7 @@
   },
   {
    "id": "pmx9gl2vn8fwo",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl2vn8fwo",
    "w": 1920,
    "h": 2886,
@@ -547,7 +556,7 @@
   },
   {
    "id": "pmx9gl4l2esto",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl4l2esto",
    "w": 1920,
    "h": 1277,
@@ -565,7 +574,7 @@
   },
   {
    "id": "pmx9gl4nf4z1u",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl4nf4z1u",
    "w": 1920,
    "h": 2886,
@@ -583,7 +592,7 @@
   },
   {
    "id": "pmx9gl4qwpbv0",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl4qwpbv0",
    "w": 1920,
    "h": 1277,
@@ -601,7 +610,7 @@
   },
   {
    "id": "pmx9gl4ttaqce",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl4ttaqce",
    "w": 1920,
    "h": 1277,
@@ -619,7 +628,7 @@
   },
   {
    "id": "pmx9gl4vp5366",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl4vp5366",
    "w": 1920,
    "h": 2886,
@@ -637,7 +646,7 @@
   },
   {
    "id": "pmx9gl4xpmai3",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl4xpmai3",
    "w": 1920,
    "h": 1277,
@@ -655,7 +664,7 @@
   },
   {
    "id": "pmx9gl4yx658i",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9gl4yx658i",
    "w": 1920,
    "h": 1277,
@@ -673,7 +682,7 @@
   },
   {
    "id": "pmx9h3o755lil",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9h3o755lil",
    "w": 4024,
    "h": 6048,
@@ -691,7 +700,7 @@
   },
   {
    "id": "pmx9h0aoj57kz",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9h0aoj57kz",
    "w": 6048,
    "h": 4032,
@@ -709,7 +718,7 @@
   },
   {
    "id": "pmx9hoahdfdkz",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9hoahdfdkz",
    "w": 4032,
    "h": 6048,
@@ -727,7 +736,7 @@
   },
   {
    "id": "pmx9hq66ji6va",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9hq66ji6va",
    "w": 6048,
    "h": 4032,
@@ -745,7 +754,7 @@
   },
   {
    "id": "pmx9hpa7l2p6v",
-   "section": "events",
+   "section": "wedding",
    "file": "portraits/pmx9hpa7l2p6v",
    "w": 6048,
    "h": 4032,
@@ -1099,7 +1108,7 @@
   },
   {
    "id": "w04",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w04",
    "w": 6048,
    "h": 4032,
@@ -1111,7 +1120,7 @@
   },
   {
    "id": "p09",
-   "section": "events",
+   "section": "wedding",
    "file": "portrait/p09",
    "w": 6048,
    "h": 4024,
@@ -1135,7 +1144,7 @@
   },
   {
    "id": "w06",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w06",
    "w": 4032,
    "h": 6048,
@@ -1147,7 +1156,7 @@
   },
   {
    "id": "w17",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w17",
    "w": 1920,
    "h": 1277,
@@ -1164,7 +1173,7 @@
   },
   {
    "id": "w12",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w12",
    "w": 6048,
    "h": 4024,
@@ -1188,7 +1197,7 @@
   },
   {
    "id": "w08",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w08",
    "w": 6048,
    "h": 4032,
@@ -1200,7 +1209,7 @@
   },
   {
    "id": "p07",
-   "section": "events",
+   "section": "wedding",
    "file": "portrait/p07",
    "w": 6048,
    "h": 4024,
@@ -1212,7 +1221,7 @@
   },
   {
    "id": "w09",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w09",
    "w": 1920,
    "h": 2886,
@@ -1241,7 +1250,7 @@
   },
   {
    "id": "w10",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w10",
    "w": 6048,
    "h": 4024,
@@ -1253,7 +1262,7 @@
   },
   {
    "id": "p11",
-   "section": "events",
+   "section": "wedding",
    "file": "portrait/p11",
    "w": 6048,
    "h": 4032,
@@ -1277,7 +1286,7 @@
   },
   {
    "id": "w18",
-   "section": "events",
+   "section": "wedding",
    "file": "wedding/w18",
    "w": 6048,
    "h": 4024,
@@ -1590,8 +1599,8 @@
  "share": {
   "home": "pmx2bypw924w3",
   "contact": "pmwkmm1c4z69d",
-  "events": "w16",
   "portraits": "pmx7z97vemzmb",
-  "commercial": "r01"
+  "commercial": "r01",
+  "wedding": "w16"
  }
 }

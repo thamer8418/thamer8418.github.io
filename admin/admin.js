@@ -19,6 +19,8 @@
   var tab = "photos";
   var filter = "all";
   var busy = false;
+  var shareUploads = {};       // صور مشاركة مصممة للأقسام بانتظار الرفع
+  var loadedData = null;       // نص site.json كما فُتح، لكشف التعديل من مكان آخر
   var shortLinkOwners = {};    // الأقسام التي لها صفحة رابط مختصر منشورة
   var SITE_ONLY = "_site";        // صور الواجهة/التواصل التي لا تظهر في أي قسم
   var RESERVED = ["assets", "data", "admin", "index", "section", "contact", "share"];
@@ -30,7 +32,7 @@
     return SHARE_A + "\n" +
       m("og:type", "website") + m("og:locale", "ar_SA") + m("og:site_name", o.site) +
       m("og:title", o.title) + m("og:description", o.desc) + m("og:url", o.url) +
-      m("og:image", o.image) + m("og:image:width", "1200") + m("og:image:height", "630") +
+      m("og:image", o.image) + m("og:image:width", String(o.iw || 1200)) + m("og:image:height", String(o.ih || 630)) +
       m("twitter:card", "summary_large_image", 1) + m("twitter:title", o.title, 1) +
       m("twitter:description", o.desc, 1) + m("twitter:image", o.image, 1) +
       "  " + SHARE_B;
@@ -119,7 +121,7 @@
     return gh("").then(function (repo) {
       if (repo.permissions && !repo.permissions.push) throw new Error("رمز الوصول لا يملك صلاحية الكتابة على هذا المستودع.");
       return gh("/contents/" + DATA_PATH + "?ref=" + encodeURIComponent(cfg.branch), { raw: true });
-    }).then(function (txt) { return JSON.parse(txt); });
+    }).then(function (txt) { loadedData = txt; return JSON.parse(txt); });
   }
 
   function loadLocal() {
@@ -148,10 +150,24 @@
     var refSha, baseTree, entries = [];
     var files = [];
     Object.keys(uploads).forEach(function (id) { files = files.concat(uploads[id]); });
+    Object.keys(shareUploads).forEach(function (sid) {
+      var sec = sectionById(sid);
+      if (sec && sec.shareImage) files.push({ path: sec.shareImage.split("?")[0], blob: shareUploads[sid].blob });
+    });
     var delPaths = Object.keys(deletes);
 
     gh("/git/ref/heads/" + encodeURIComponent(cfg.branch))
-      .then(function (ref) { refSha = ref.object.sha; return gh("/git/commits/" + refSha); })
+      .then(function (ref) {
+        refSha = ref.object.sha;
+        // حماية: لا نحفظ فوق تعديلات نُشرت من مكان آخر بعد فتح اللوحة
+        return gh("/contents/" + DATA_PATH + "?ref=" + encodeURIComponent(cfg.branch), { raw: true }).then(function (now) {
+          if (loadedData != null && now !== loadedData) {
+            var e = new Error("الموقع تغيّر من مكان آخر بعد ما فتحت اللوحة. انسخ تعديلاتك، ثم حدّث الصفحة (⌘R) وأعد التعديل حتى لا تُمسح التغييرات الجديدة.");
+            e.conflict = true; throw e;
+          }
+          return gh("/git/commits/" + refSha);
+        });
+      })
       .then(function (commit) {
         baseTree = commit.tree.sha;
         var raw = function (p) { return gh("/contents/" + p + "?ref=" + encodeURIComponent(cfg.branch), { raw: true }); };
@@ -166,10 +182,11 @@
         var T = data.texts, base = siteBase(), name = T.homeTitle || "ثامر الحربي";
         data.share = data.share || {};
         var targets = [{ key: "home", photo: photoById(data.settings.heroPhoto) }, { key: "contact", photo: photoById(data.settings.contactPhoto) }];
+        var imgOf = {}, dimOf = {};
         data.sections.forEach(function (s) {
+          if (s.shareImage) { imgOf[s.id] = base + s.shareImage; dimOf[s.id] = [s.shareW || 1200, s.shareH || 630]; return; }
           targets.push({ key: s.id, photo: photoById(s.cover) || photosIn(s.id)[0] });
         });
-        var imgOf = {};
         var shareChain = Promise.resolve();
         targets.forEach(function (tg) {
           if (!tg.photo) return;
@@ -187,11 +204,11 @@
         return shareChain.then(function () {
           files.push({ path: "index.html", text: withShare(indexHtml, { site: name, title: T.siteTitle || name, desc: T.siteDescription || "", url: base, image: imgOf.home || "", pageTitle: T.siteTitle || name }) });
           files.push({ path: "contact.html", text: withShare(contactHtml, { site: name, title: "للحجز والتواصل — " + name, desc: T.contactIntro || T.siteDescription || "", url: base + "contact.html", image: imgOf.contact || imgOf.home || "", pageTitle: "للحجز والتواصل — " + name }) });
-          return [tree, sectionHtml, existing, imgOf, name];
+          return [tree, sectionHtml, existing, imgOf, name, dimOf];
         });
       })
       .then(function (res) {
-        var sectionHtml = res[1], existing = res[2], imgOf = res[3], name = res[4], base = siteBase();
+        var sectionHtml = res[1], existing = res[2], imgOf = res[3], name = res[4], dimOf = res[5] || {}, base = siteBase();
         // صفحات الروابط المختصرة: موقعك/<اسم-القسم>/
         var ids = data.sections.map(function (s) { return s.id; });
         Object.keys(shortLinkOwners).forEach(function (id) {
@@ -203,7 +220,8 @@
           files.push({ path: sec.id + "/index.html", text: shortLinkPage(sectionHtml, {
             site: name, title: sec.title + " — " + name, pageTitle: sec.title + " — " + name,
             desc: sec.description || data.texts.siteDescription || "", url: base + sec.id + "/",
-            image: imgOf[sec.id] || imgOf.home || ""
+            image: imgOf[sec.id] || imgOf.home || "",
+            iw: (dimOf[sec.id] || [])[0], ih: (dimOf[sec.id] || [])[1]
           }) });
         });
         // رفع الصور واحدة تلو الأخرى
@@ -235,7 +253,7 @@
         return gh("/git/refs/heads/" + encodeURIComponent(cfg.branch), { method: "PATCH", body: { sha: commit.sha } });
       })
       .then(function () {
-        original = serialize(); uploads = {}; deletes = {};
+        original = serialize(); uploads = {}; deletes = {}; shareUploads = {}; loadedData = original;
         shortLinkOwners = {}; data.sections.forEach(function (s) { shortLinkOwners[s.id] = true; });
         busy = false; paintStatus();
         toast("تم النشر ✓ — يظهر التحديث على الموقع خلال دقيقة تقريبًا.");
@@ -452,6 +470,10 @@
         photosIn(s.id).map(function (p, k) { return '<option value="' + esc(p.id) + '"' + (p.id === s.cover ? " selected" : "") + ">" + ar(k + 1) + " — " + esc(p.title || "بدون عنوان") + "</option>"; }).join("") +
         "</select></label></div>" +
         '<label class="field">السطر (يظهر تحت اسم القسم في الرئيسية وعلى غلاف القسم)<textarea data-s="description" rows="2">' + esc(s.description) + "</textarea></label>" +
+        '<div class="field photo-pick">صورة المشاركة في واتساب (تصميمك الجاهز، اختياري)' +
+        '<div class="pick-row">' + (s.shareImage ? '<img alt="" src="' + esc(shareUploads[s.id] ? shareUploads[s.id].url : "../" + s.shareImage) + '">' : '<span class="muted small">بدون: تُصنع تلقائيًا من صورة الغلاف</span>') +
+        '<label class="btn small" style="cursor:pointer;flex:none">' + (s.shareImage ? "تغيير" : "رفع تصميم") + '<input type="file" accept="image/*" hidden data-share-upload></label>' +
+        (s.shareImage ? '<button class="icon-btn del" type="button" data-share-remove>إزالة</button>' : "") + "</div></div>" +
         '<div class="two">' +
         '<label class="check" style="align-self:end"><input type="checkbox" data-s="locked"' + (s.locked ? " checked" : "") + "> محمي بكلمة مرور</label>" +
         '<label class="field">كلمة مرور جديدة' + (s.passwordHash ? " (اتركها فارغة للإبقاء على الحالية)" : "") +
@@ -606,6 +628,12 @@
     var tabBtn = t.closest("[data-tab]");
     if (tabBtn) { tab = tabBtn.getAttribute("data-tab"); render(); return; }
     if (t.closest("[data-save]")) { save(); return; }
+    if (t.closest("[data-share-remove]")) {
+      var rs = sectionById(t.closest("[data-sid]").getAttribute("data-sid"));
+      delete rs.shareImage; delete rs.shareW; delete rs.shareH; delete shareUploads[rs.id];
+      if (data.share) delete data.share[rs.id];   // تُصنع من الغلاف عند الحفظ
+      changed(); render(); return;
+    }
     if (t.closest("[data-logout]")) { logout(); return; }
 
     var card = t.closest(".pcard");
@@ -676,6 +704,24 @@
 
   document.addEventListener("change", function (e) {
     var t = e.target;
+    if (t.matches("[data-share-upload]") && t.files && t.files[0]) {
+      var sid = t.closest("[data-sid]").getAttribute("data-sid"), f = t.files[0], im = new Image();
+      im.onload = function () {
+        var sc = Math.min(1, 1200 / im.naturalWidth, 1200 / im.naturalHeight);
+        var w = Math.round(im.naturalWidth * sc), h = Math.round(im.naturalHeight * sc);
+        var c = document.createElement("canvas"); c.width = w; c.height = h;
+        var g = c.getContext("2d"); g.imageSmoothingQuality = "high"; g.drawImage(im, 0, 0, w, h);
+        c.toBlob(function (blob) {
+          var sec = sectionById(sid);
+          shareUploads[sid] = { blob: blob, url: URL.createObjectURL(blob) };
+          sec.shareImage = "assets/share/" + sid + "-custom.jpg?v=" + Date.now().toString(36);
+          sec.shareW = w; sec.shareH = h;
+          changed(); render(); toast("أُضيفت صورة المشاركة. اضغط «حفظ ونشر».");
+        }, "image/jpeg", 0.88);
+      };
+      im.src = URL.createObjectURL(f);
+      return;
+    }
     if (t.matches("[data-filter]")) { filter = t.value; render(); return; }
     if (t.matches("[data-upload-input]")) { handleFiles(t.files); t.value = ""; return; }
     if (t.matches("[data-pick-upload]")) {

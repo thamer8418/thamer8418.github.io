@@ -109,6 +109,23 @@
    "color": "#774d54"
   },
   {
+   "id": "pmx9gl4pn78sr",
+   "section": "events",
+   "file": "portraits/pmx9gl4pn78sr",
+   "w": 1200,
+   "h": 1127,
+   "widths": [
+    800,
+    1200
+   ],
+   "fmt": "jpg",
+   "title": "",
+   "alt": "",
+   "home": false,
+   "feature": false,
+   "color": "#eef1fe"
+  },
+  {
    "id": "pmxadynq7793c",
    "section": "events",
    "file": "events/pmxadynq7793c",
@@ -490,41 +507,6 @@
    "home": false,
    "feature": false,
    "color": "#7c3f93"
-  },
-  {
-   "id": "pmx9gl2c0z0pg",
-   "section": "events",
-   "file": "portraits/pmx9gl2c0z0pg",
-   "w": 3840,
-   "h": 2988,
-   "widths": [
-    800,
-    1600,
-    2400
-   ],
-   "fmt": "jpg",
-   "title": "",
-   "alt": "",
-   "home": false,
-   "feature": false,
-   "color": "#141319"
-  },
-  {
-   "id": "pmx9gl4pn78sr",
-   "section": "events",
-   "file": "portraits/pmx9gl4pn78sr",
-   "w": 1200,
-   "h": 1127,
-   "widths": [
-    800,
-    1200
-   ],
-   "fmt": "jpg",
-   "title": "",
-   "alt": "",
-   "home": false,
-   "feature": true,
-   "color": "#eef1fe"
   },
   {
    "id": "pmx9gl2lto8ue",
